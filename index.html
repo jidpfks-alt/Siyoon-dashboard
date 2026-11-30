@@ -173,6 +173,7 @@ h1,h2,h3,p{margin:0;}
   flex:1 1 auto; min-height:0;
   display:grid; gap:clamp(7px,1.1vh,14px);
   grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.92fr);
+  grid-template-rows:minmax(0,1fr) auto;
 }
 .col{display:flex; flex-direction:column; gap:clamp(7px,1.1vh,14px); min-height:0;}
 .panel{
@@ -744,12 +745,13 @@ h1,h2,h3,p{margin:0;}
   .grid{grid-template-columns:1fr; }
   .col{display:contents;}
   .panel.routines{order:1;}
-  .panel.dday{order:2;}
-  .panel.timer{order:3;}
-  .panel.affirm{order:4;}
-  .panel.prep{order:5;}
-  .panel.weather{order:6;}
-  .panel.master{order:7;}
+  .panel.family{order:2;}
+  .panel.dday{order:3;}
+  .panel.timer{order:4;}
+  .panel.affirm{order:5;}
+  .panel.prep{order:6;}
+  .panel.weather{order:7;}
+  .panel.master{order:8;}
   .routine-grid{grid-template-columns:1fr 1fr; grid-auto-rows:auto;}
   .routine{padding:14px 6px; gap:4px;}
   .routine .stamp{width:clamp(48px,13vw,72px); height:clamp(48px,13vw,72px);}
@@ -767,6 +769,159 @@ h1,h2,h3,p{margin:0;}
   .wx-note{display:none;}
   .outfit-extra{display:none;}
   .dday-next{display:none;}
+}
+
+/* ============ 가족 소통 ============ */
+.icon-btn .fam-dot{
+  position:absolute; top:-4px; right:-4px; width:13px; height:13px; border-radius:50%;
+  background:#ff5b5b; border:2px solid #fff; box-shadow:0 2px 6px rgba(255,91,91,.5);
+  animation:pulse 1.6s infinite;
+}
+.panel.family{
+  grid-column:1 / -1;
+  height:clamp(98px,14.5vh,140px);
+  padding:clamp(6px,1vh,11px) clamp(10px,1.2vw,16px);
+}
+.fam-bar{flex:1 1 auto; display:flex; align-items:stretch; min-height:0;}
+
+/* 연결 전 */
+.fam-setup{flex:1 1 auto; display:flex; align-items:center; gap:clamp(8px,1.4vw,16px); min-width:0;}
+.fam-setup-ico{font-size:clamp(20px,3.4vh,32px); flex:0 0 auto;}
+.fam-setup-txt{display:flex; flex-direction:column; gap:2px; min-width:0;}
+.fam-setup-txt b{font-size:clamp(12px,1.8vh,17px); font-weight:900;}
+.fam-setup-txt span{font-size:clamp(9.5px,1.4vh,13px); color:var(--ink-soft); font-weight:700; word-break:keep-all;}
+.fam-setup .btn{margin-left:auto; flex:0 0 auto; margin-top:0;}
+
+/* 연결 후 */
+.fam-live{flex:1 1 auto; display:grid; grid-template-columns:minmax(0,1.04fr) minmax(0,1.28fr) minmax(0,1fr); gap:clamp(8px,1.2vw,18px); min-height:0;}
+.fam-col{display:flex; flex-direction:column; min-width:0; min-height:0; gap:clamp(2px,.5vh,6px);}
+.fam-col + .fam-col{border-left:2px dashed #f0e6cf; padding-left:clamp(8px,1.2vw,16px);}
+.fam-mood-head{display:flex; align-items:center; gap:6px; min-width:0; flex:0 0 auto;}
+.fam-mood-badge{font-size:clamp(15px,2.4vh,23px); line-height:1; flex:0 0 auto;}
+.fam-mood-now{font-size:clamp(10px,1.5vh,14px); font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.fam-role-chip{
+  margin-left:auto; flex:0 0 auto; font-size:clamp(9px,1.25vh,12px); font-weight:900;
+  padding:2px 8px; border-radius:999px; background:#f1ecf9; color:#6b5a9e;
+  border:2px solid #fff; white-space:nowrap; box-shadow:0 2px 0 rgba(120,95,30,.06);
+}
+.fam-moods{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(3px,.5vw,6px); flex:1 1 auto; min-height:0;}
+.fam-mood{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  border:2px solid var(--line); border-radius:13px; background:#fffdf7; padding:2px; min-width:0; overflow:hidden;
+  transition:transform .12s ease, background .2s, border-color .2s;
+}
+.fam-mood:active{transform:scale(.94);}
+.fam-mood .emo{font-size:clamp(14px,2.4vh,23px); line-height:1.1;}
+.fam-mood .lab{font-size:clamp(8px,1.15vh,11px); font-weight:900; color:#7a6f57; white-space:nowrap; letter-spacing:-.3px;}
+.fam-mood.on{background:linear-gradient(180deg,#fffbe2,#ffeaa8); border-color:var(--yellow); box-shadow:0 0 0 2px rgba(255,210,63,.3);}
+.fam-mood.on .lab{color:#8a6100;}
+.fam-feed-head{display:flex; align-items:center; gap:6px; flex:0 0 auto;}
+.fam-status{display:flex; align-items:center; gap:4px; font-size:clamp(8.5px,1.2vh,11.5px); font-weight:900; color:#8a8172; white-space:nowrap; min-width:0;}
+.fam-status i{width:7px; height:7px; border-radius:50%; background:#c3bca9; display:inline-block; flex:0 0 auto;}
+.fam-status.on{color:#1c7a48;}
+.fam-status.on i{background:#25b96b; animation:pulse 2.4s infinite;}
+.fam-status.err{color:#b4442a;}
+.fam-status.err i{background:#ff6b4a;}
+.fam-linkbtn{margin-left:auto; border:none; background:none; padding:2px 0; font-size:clamp(9px,1.25vh,12px); font-weight:900; color:#2f5aa8; white-space:nowrap;}
+.fam-mini{flex:1 1 auto; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:3px;}
+.fam-mini-empty{font-size:clamp(9.5px,1.35vh,12.5px); font-weight:700; color:#a3987e; padding:2px 0; word-break:keep-all;}
+.fam-line{display:flex; gap:5px; align-items:baseline; font-size:clamp(9.5px,1.45vh,13.5px); line-height:1.35; min-width:0;}
+.fam-line .who{flex:0 0 auto; font-weight:900; font-size:clamp(9px,1.3vh,12px);}
+.fam-line .txt{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700;}
+.who.mom{color:#d1548a;}
+.who.dad{color:#3a72c4;}
+.who.siyoon{color:#c98a00;}
+.fam-prog{flex:0 0 auto; font-size:clamp(8.5px,1.2vh,11.5px); font-weight:800; color:#8a8172; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.fam-quick{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:0 0 auto;}
+.fam-quick::-webkit-scrollbar{display:none;}
+.fam-quick button{
+  flex:0 0 auto; border:2px solid #dfe9ff; background:#f3f7ff; color:#2f5aa8; border-radius:999px;
+  padding:3px 9px; font-size:clamp(9px,1.25vh,12px); font-weight:900; white-space:nowrap;
+}
+.fam-quick button:active{transform:scale(.95);}
+.fam-inputrow{display:flex; gap:5px; flex:1 1 auto; min-height:0;}
+.fam-inputrow input{
+  flex:1 1 auto; min-width:0; font-family:inherit; font-size:clamp(11px,1.55vh,14px); font-weight:800;
+  border:2px solid #eadfc6; border-radius:12px; padding:2px 10px; background:#fff; color:var(--ink);
+}
+.fam-inputrow input:focus{outline:none; border-color:var(--yellow); background:#fffdf2;}
+.fam-send{
+  flex:0 0 auto; width:clamp(44px,6.6vh,60px); border-radius:12px; border:2px solid var(--yellow-d);
+  background:var(--yellow); color:#5a4300; font-size:clamp(13px,1.9vh,18px); font-weight:900;
+}
+.fam-send:active{transform:scale(.95);}
+
+/* 새 메시지 알림 */
+.fam-toast{
+  position:fixed; top:10px; left:50%; z-index:140; width:min(94vw,520px);
+  display:flex; align-items:center; gap:10px; cursor:pointer;
+  background:#fff; border:3px solid var(--yellow); border-radius:18px;
+  box-shadow:0 16px 40px rgba(120,70,0,.28); padding:9px 14px;
+  transform:translate(-50%,-160%); opacity:0; pointer-events:none;
+  transition:transform .32s cubic-bezier(.2,1.4,.4,1), opacity .28s;
+}
+.fam-toast.show{transform:translate(-50%,0); opacity:1; pointer-events:auto;}
+.fam-toast .ft-ico{font-size:clamp(18px,2.8vh,26px); flex:0 0 auto;}
+.fam-toast .ft-body{display:flex; flex-direction:column; min-width:0;}
+.fam-toast .ft-who{font-size:clamp(9.5px,1.3vh,12px); font-weight:900; color:#8a6100;}
+.fam-toast .ft-text{font-size:clamp(12px,1.75vh,16px); font-weight:900; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+
+/* 가족 소통 창(모달) */
+.sheet.fam-sheet{width:min(760px,100%);}
+.fam-sheet .sheet-body{display:flex; flex-direction:column; gap:clamp(8px,1.4vh,14px);}
+.fam-code-pill{font-size:clamp(9px,1.3vh,12px); font-weight:900; padding:3px 10px; border-radius:999px; background:#f1ecf9; color:#6b5a9e; white-space:nowrap;}
+.fam-code-pill.on{background:#dcf7e6; color:#1c7a48;}
+.fam-roles{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+.fam-role{display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 4px; border:2px solid var(--line); border-radius:14px; background:#fff; font-weight:900; color:var(--ink);}
+.fam-role .emo{font-size:clamp(18px,2.8vh,26px); line-height:1.15;}
+.fam-role .nm{font-size:clamp(11px,1.55vh,14px);}
+.fam-role.on{background:#fffbe2; border-color:var(--yellow); box-shadow:0 0 0 2px rgba(255,210,63,.3);}
+.fam-big-moods{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px;}
+.fam-big-mood{display:flex; flex-direction:column; align-items:center; gap:2px; padding:9px 2px; border:2px solid var(--line); border-radius:16px; background:#fffdf7; color:var(--ink); min-width:0; overflow:hidden;}
+.fam-big-mood .emo{font-size:clamp(20px,3.2vh,30px); line-height:1.1;}
+.fam-big-mood .lab{font-size:clamp(9px,1.3vh,12px); font-weight:900; color:#7a6f57; white-space:nowrap;}
+.fam-big-mood.on{background:linear-gradient(180deg,#fffbe2,#ffeaa8); border-color:var(--yellow); box-shadow:0 0 0 2px rgba(255,210,63,.3);}
+.fam-big-mood.on .lab{color:#8a6100;}
+.fam-chat{max-height:44vh; min-height:150px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; padding:6px 2px;}
+.fam-chat-empty{font-size:clamp(11px,1.5vh,14px); font-weight:700; color:#a3987e; text-align:center; padding:18px 0; word-break:keep-all; line-height:1.6;}
+.msg{display:flex; flex-direction:column; max-width:82%;}
+.msg.me{align-self:flex-end; align-items:flex-end;}
+.msg.other{align-self:flex-start; align-items:flex-start;}
+.msg-top{font-size:clamp(8.5px,1.2vh,11px); font-weight:900; color:#9a8f78; margin-bottom:2px;}
+.msg-bubble{
+  padding:8px 12px; border-radius:16px; font-size:clamp(12px,1.75vh,15.5px); font-weight:800;
+  line-height:1.45; word-break:break-word; white-space:pre-wrap;
+}
+.msg.me .msg-bubble{background:var(--yellow); color:#5a4300; border-bottom-right-radius:5px; box-shadow:0 2px 0 rgba(180,130,0,.18);}
+.msg.other .msg-bubble{background:#fff; border:2px solid #f0e6cf; border-bottom-left-radius:5px;}
+.msg.other.mom .msg-bubble{border-color:#ffd9e7; background:#fff7fa;}
+.msg.other.dad .msg-bubble{border-color:#d7e5ff; background:#f6faff;}
+.msg.sys{align-self:center; max-width:100%; align-items:center;}
+.msg-sys{font-size:clamp(9px,1.3vh,12px); font-weight:800; color:#a3987e; background:#f7f2e4; border-radius:999px; padding:3px 12px;}
+.fam-codebox{display:flex; gap:6px; align-items:center;}
+.fam-codebox input{
+  flex:1 1 auto; min-width:0; font-family:inherit; font-size:clamp(13px,1.8vh,16px); font-weight:900; letter-spacing:1px;
+  border:2px solid #eadfc6; border-radius:12px; padding:9px 12px; background:#fff; color:var(--ink);
+}
+.fam-codebox .btn{margin-top:0; flex:0 0 auto;}
+.fam-invite{display:flex; gap:6px; align-items:center; margin-top:8px;}
+.fam-invite input{
+  flex:1 1 auto; min-width:0; font-family:inherit; font-size:clamp(10px,1.4vh,12.5px); font-weight:700;
+  border:2px solid #eadfc6; border-radius:10px; padding:8px 10px; background:#fffdf7; color:#6b6353;
+}
+.fam-invite .btn{margin-top:0; flex:0 0 auto; padding:8px 12px;}
+
+@media (max-aspect-ratio: 1/1), (max-width: 820px){
+  .panel.family{order:2; height:auto; padding:10px 12px 12px;}
+  .fam-live{display:flex; flex-direction:column; gap:9px;}
+  .fam-col + .fam-col{border-left:none; padding-left:0; border-top:2px dashed #f0e6cf; padding-top:9px;}
+  .fam-moods{flex:0 0 auto; height:64px;}
+  .fam-mini{max-height:118px; flex:0 0 auto;}
+  .fam-inputrow{flex:0 0 auto; height:42px;}
+  .fam-chat{max-height:38vh;}
+  .msg{max-width:88%;}
+  .fam-setup{flex-wrap:wrap;}
+  .fam-setup .btn{margin-left:0; width:100%;}
 }
 </style>
 </head>
@@ -792,6 +947,7 @@ h1,h2,h3,p{margin:0;}
       <div class="wake-badge" id="wakeBadge" data-state="off" role="button" tabindex="0" title="화면 꺼짐 방지 상태 · 눌러서 다시 켜기">
         <span class="dot"></span><span id="wakeText">화면 꺼짐 방지</span>
       </div>
+      <button class="icon-btn" id="famBtn" aria-label="가족 소통" title="가족 소통"><span>💬</span><span class="fam-dot hidden" id="famDot"></span></button>
       <button class="icon-btn dex-btn" id="dexBtn" aria-label="포켓몬 도감" title="포켓몬 도감"><span class="dex-ico">📖</span><span class="dex-btn-txt" id="dexBtnCount">0/28</span></button>
       <button class="icon-btn" id="fsBtn" aria-label="전체화면" title="전체화면">⛶</button>
       <button class="icon-btn" id="settingsBtn" aria-label="설정" title="설정">⚙️</button>
@@ -912,6 +1068,45 @@ h1,h2,h3,p{margin:0;}
         <div class="master-cardline" id="masterCardLine"></div>
       </section>
     </div>
+
+    <!-- 가족 소통 -->
+    <section class="panel family" id="familyBar" aria-label="가족 소통">
+      <div class="fam-bar">
+        <div class="fam-setup" id="famSetup">
+          <div class="fam-setup-ico">💬</div>
+          <div class="fam-setup-txt">
+            <b>가족과 실시간으로 이야기해요</b>
+            <span>엄마·아빠 폰과 이 태블릿을 가족 코드로 연결하면 기분과 대화가 바로 보여요.</span>
+          </div>
+          <button class="btn primary" id="famSetupBtn">가족 연결하기</button>
+        </div>
+        <div class="fam-live hidden" id="famLive">
+          <div class="fam-col">
+            <div class="fam-mood-head">
+              <span class="fam-mood-badge" id="famMoodBadge">🙂</span>
+              <span class="fam-mood-now" id="famMoodNow">오늘 기분은?</span>
+              <span class="fam-role-chip" id="famRoleChip" role="button" tabindex="0" title="누구세요? 역할 바꾸기">🐥 시윤</span>
+            </div>
+            <div class="fam-moods" id="famMoods"></div>
+          </div>
+          <div class="fam-col">
+            <div class="fam-feed-head">
+              <span class="fam-status" id="famStatus"><i></i><span>연결 중…</span></span>
+              <button class="fam-linkbtn" id="famOpenBtn">대화 전체 ›</button>
+            </div>
+            <div class="fam-mini" id="famMini"></div>
+            <div class="fam-prog" id="famProg"></div>
+          </div>
+          <div class="fam-col">
+            <div class="fam-quick" id="famQuick"></div>
+            <div class="fam-inputrow">
+              <input type="text" id="famInput" maxlength="200" placeholder="할 말을 적어 봐" enterkeyhint="send" autocomplete="off">
+              <button class="fam-send" id="famSend" aria-label="보내기">➤</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -984,6 +1179,13 @@ h1,h2,h3,p{margin:0;}
         <button class="btn block" id="openDexFromSet">📖 도감 열어 보기</button>
         <button class="btn block warn" id="redrawToday">오늘 카드 다시 뽑기 (테스트)</button>
         <button class="btn block warn" id="resetDex">도감 처음으로 (수집 기록 지우기)</button>
+      </section>
+
+      <section class="set-sec">
+        <h3>💬 가족 소통</h3>
+        <div class="set-row"><span>가족 연결</span><b id="setFamState">연결 안 됨</b></div>
+        <p class="set-hint">가족 코드로 엄마·아빠와 연결하면 기분·대화·오늘 진행이 실시간으로 함께 보여요.</p>
+        <button class="btn block" id="openFamilyFromSet">💬 가족 소통 열기</button>
       </section>
 
       <section class="set-sec">
@@ -1062,6 +1264,75 @@ h1,h2,h3,p{margin:0;}
     <div class="timer-done-title">다 됐어! ⏰</div>
     <div class="timer-done-sub">정말 잘했어! 다음엔 뭐 할까?</div>
   </div>
+</div>
+
+<!-- 가족 소통 창 -->
+<div class="modal" id="family">
+  <div class="sheet fam-sheet" role="dialog" aria-modal="true" aria-label="가족 소통">
+    <div class="sheet-head">
+      <h2>💬 가족 소통</h2>
+      <span class="fam-code-pill" id="famCodePill">연결 안 됨</span>
+      <button class="icon-btn" id="closeFamily" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+
+      <section class="set-sec" id="famConnectSec">
+        <h3>🔗 가족 코드로 연결하기</h3>
+        <p class="set-hint">엄마·아빠와 같은 가족 코드를 쓰면 대화와 기분이 실시간으로 함께 보여요. 영문·숫자 4자 이상이면 돼요. (예: siyoon0829)</p>
+        <div class="fam-codebox">
+          <input type="text" id="famCodeInput" maxlength="40" placeholder="가족 코드" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="가족 코드">
+          <button class="btn primary" id="famConnectBtn">연결</button>
+        </div>
+        <button class="btn block" id="famSuggestBtn">추천 코드 <b>siyoon0829</b> 로 시작</button>
+        <p class="set-hint" style="margin-top:8px;" id="famConnectHint">코드를 정했으면 '초대 링크 복사'로 엄마·아빠께 보내 주세요.</p>
+      </section>
+
+      <section class="set-sec hidden" id="famInfoSec">
+        <h3>👨‍👩‍👧 우리 가족</h3>
+        <div class="set-row"><span>가족 코드</span><b id="famCodeShow">—</b></div>
+        <div class="set-row"><span>연결 상태</span><b id="famStateShow">—</b></div>
+        <div class="fam-invite">
+          <input type="text" id="famInviteInput" readonly aria-label="가족 초대 링크">
+          <button class="btn" id="famCopyBtn">초대 링크 복사</button>
+        </div>
+        <p class="set-hint" style="margin-top:8px;">카카오톡으로 이 링크를 보내면 한 번에 같은 가족 방으로 들어와요. 가족 코드를 아는 사람은 대화를 볼 수 있으니 가족끼리만 나눠 주세요.</p>
+        <button class="btn block" id="famDisconnectBtn">가족 연결 끊기</button>
+      </section>
+
+      <section class="set-sec fam-needs-code">
+        <h3>🙋 지금 누구세요?</h3>
+        <div class="fam-roles" id="famRoles"></div>
+        <p class="set-hint" style="margin-top:6px;">고른 사람 이름으로 대화가 보여요. 거실 태블릿은 보통 시윤이로 두면 돼요.</p>
+      </section>
+
+      <section class="set-sec fam-needs-code">
+        <h3>💛 시윤이 지금 기분</h3>
+        <div class="fam-big-moods" id="famBigMoods"></div>
+      </section>
+
+      <section class="set-sec fam-needs-code">
+        <h3>💬 오늘 우리 가족 대화</h3>
+        <div class="fam-chat" id="famChat"></div>
+        <div class="fam-quick" id="famQuick2" style="margin-top:8px;"></div>
+        <div class="fam-inputrow" style="height:46px; margin-top:8px;">
+          <input type="text" id="famInput2" maxlength="200" placeholder="할 말을 적어 봐" enterkeyhint="send" autocomplete="off">
+          <button class="fam-send" id="famSend2" aria-label="보내기">➤</button>
+        </div>
+      </section>
+
+      <section class="set-sec">
+        <h3>🔊 알림</h3>
+        <div class="set-row"><label for="famTtsToggle">새 소식을 소리 내어 읽어 주기</label><label class="switch"><input type="checkbox" id="famTtsToggle"><span></span></label></div>
+        <p class="set-hint">켜 두면 새 메시지가 왔을 때 한국어로 읽어 줘요. 끄면 조용한 종소리만 나요.</p>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="fam-toast" id="famToast" role="status" aria-live="polite">
+  <span class="ft-ico" id="famToastIco">💬</span>
+  <span class="ft-body"><span class="ft-who" id="famToastWho">가족</span><span class="ft-text" id="famToastText"></span></span>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1750,6 +2021,7 @@ h1,h2,h3,p{margin:0;}
 
   function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 무시 */ }
+    famSyncDaily();
   }
 
   state = loadState();
@@ -3609,6 +3881,633 @@ h1,h2,h3,p{margin:0;}
     tick();
   });
 
+  /* ================= 가족 소통 (Firebase Realtime Database) ================= */
+  var FAM_DB = 'https://siyoon-family-talk-default-rtdb.asia-southeast1.firebasedatabase.app';
+  var FAM_CODE_KEY = 'siyoon-family-code-v1';
+  var FAM_ROLE_KEY = 'siyoon-family-role-v1';
+  var FAM_TTS_KEY = 'siyoon-family-tts-v1';
+  var FAM_ROLES = {
+    mom: { name: '엄마', emoji: '👩' },
+    dad: { name: '아빠', emoji: '👨' },
+    siyoon: { name: '시윤', emoji: '🐥' }
+  };
+  var FAM_MOODS = [
+    { key: 'happy', emoji: '😄', label: '신나요' },
+    { key: 'love', emoji: '🥰', label: '좋아요' },
+    { key: 'sleepy', emoji: '😴', label: '졸려요' },
+    { key: 'sad', emoji: '😢', label: '속상해요' },
+    { key: 'angry', emoji: '😡', label: '화나요' }
+  ];
+  var FAM_QUICK = ['다 했어요! ✨', '보고 싶어요 ❤️', '알겠어요 👍', '물 마셨어요 💧'];
+
+  var Fam = {
+    code: '', role: 'siyoon', tts: false,
+    room: {}, es: null, live: false, ready: false, readyAt: 0,
+    seen: {}, unread: 0, sendBusy: false,
+    dailyTimer: 0, lastSig: '', pollTimer: 0, toastTimer: 0
+  };
+  var famOpen = false;
+
+  function famGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function famStore(k, v) {
+    try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { /* 무시 */ }
+  }
+  function famRoomKey() { return 'room_' + Fam.code; }
+  function famBase() { return FAM_DB + '/family/' + encodeURIComponent(famRoomKey()); }
+  function famValidCode(raw) { return /^[A-Za-z0-9_-]{4,40}$/.test(String(raw || '').trim()); }
+  function famRoleMeta(r) { return FAM_ROLES[r] || FAM_ROLES.siyoon; }
+  function famQueryCode() {
+    try { return new URLSearchParams(location.search).get('code') || ''; } catch (e) { return ''; }
+  }
+
+  /* --- 실시간 데이터 받아들이기 --- */
+  function famMergeDeep(dst, src) {
+    if (!src || typeof src !== 'object') return dst;
+    Object.keys(src).forEach(function (k) {
+      var v = src[k];
+      if (v === null) { delete dst[k]; return; }
+      if (typeof v === 'object') {
+        if (!dst[k] || typeof dst[k] !== 'object') dst[k] = {};
+        famMergeDeep(dst[k], v);
+      } else dst[k] = v;
+    });
+    return dst;
+  }
+  function famSetPath(root, path, val) {
+    var parts = String(path || '/').split('/').filter(function (p) { return p; });
+    if (!parts.length) return (val && typeof val === 'object') ? val : {};
+    var cur = root;
+    for (var i = 0; i < parts.length - 1; i++) {
+      if (!cur[parts[i]] || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
+      cur = cur[parts[i]];
+    }
+    var last = parts[parts.length - 1];
+    if (val === null) delete cur[last]; else cur[last] = val;
+    return root;
+  }
+  function famIngest(kind, path, data) {
+    if (kind === 'patch') {
+      var parts = String(path || '/').split('/').filter(function (p) { return p; });
+      var cur = Fam.room;
+      for (var i = 0; i < parts.length; i++) {
+        if (!cur[parts[i]] || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
+        cur = cur[parts[i]];
+      }
+      famMergeDeep(cur, data);
+    } else if (!path || path === '/') {
+      Fam.room = (data && typeof data === 'object') ? data : {};
+    } else {
+      famSetPath(Fam.room, path, data);
+    }
+    famChanged();
+  }
+
+  function famMessages() {
+    var raw = Fam.room.messages, out = [];
+    if (!raw || typeof raw !== 'object') return out;
+    Object.keys(raw).forEach(function (k) {
+      var v = raw[k];
+      if (!v || typeof v !== 'object') return;
+      var text = String(v.text == null ? '' : v.text).slice(0, 200);
+      if (!text) return;
+      out.push({
+        id: k,
+        role: FAM_ROLES[v.role] ? v.role : 'siyoon',
+        sys: !!v.sys,
+        text: text,
+        at: Number(v.at) || 0
+      });
+    });
+    out.sort(function (a, b) { return (a.at - b.at) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+    return out;
+  }
+  function famMood() {
+    var m = Fam.room.mood;
+    return (m && typeof m === 'object' && m.key) ? m : null;
+  }
+  function famTodayDaily() {
+    var d = Fam.room.daily && Fam.room.daily[dateKey()];
+    return (d && typeof d === 'object') ? d : null;
+  }
+
+  function famChanged() {
+    famCheckNew();
+    famRenderBar();
+    if (famOpen) famRenderSheet();
+  }
+
+  function famCheckNew() {
+    var msgs = famMessages(), fresh = null;
+    msgs.forEach(function (m) {
+      if (Fam.seen[m.id]) return;
+      Fam.seen[m.id] = 1;
+      if (Fam.ready && !m.sys && m.role !== Fam.role && m.at > Fam.readyAt - 15000) fresh = m;
+    });
+    if (fresh) famNotify(fresh);
+  }
+
+  function famNotify(m) {
+    var meta = famRoleMeta(m.role);
+    var el = $('#famToast');
+    if (el) {
+      $('#famToastIco').textContent = meta.emoji;
+      $('#famToastWho').textContent = meta.name + ' 💬';
+      $('#famToastText').textContent = m.text;
+      el.classList.add('show');
+      if (Fam.toastTimer) window.clearTimeout(Fam.toastTimer);
+      Fam.toastTimer = window.setTimeout(function () { el.classList.remove('show'); }, 6000);
+    }
+    if (state.settings.sound) { try { Sound.chime(); } catch (e) { /* 무시 */ } }
+    if (Fam.tts) famSpeak(meta.name + ' : ' + m.text);
+    if (!famOpen) { Fam.unread += 1; famBadge(); }
+  }
+
+  function famSpeak(t) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      var u = new SpeechSynthesisUtterance(String(t).slice(0, 120));
+      u.lang = 'ko-KR'; u.rate = 0.95; u.pitch = 1.05;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* 무시 */ }
+  }
+
+  function famBadge() {
+    var dot = $('#famDot');
+    if (dot) dot.classList.toggle('hidden', Fam.unread <= 0);
+    var b = $('#famBtn');
+    if (b) b.setAttribute('aria-label', '가족 소통' + (Fam.unread ? ' · 새 소식 ' + Fam.unread + '개' : ''));
+  }
+
+  /* --- 보내기 --- */
+  function famSend(text) {
+    text = String(text || '').replace(/\s+$/, '').slice(0, 200);
+    if (!text) return;
+    if (!Fam.code) { toast('먼저 가족 코드로 연결해 줘'); famOpenSheet(); return; }
+    if (Fam.sendBusy) return;
+    Fam.sendBusy = true;
+    var payload = { role: Fam.role, text: text, at: Date.now() };
+    fetch(famBase() + '/messages.json', { method: 'POST', body: JSON.stringify(payload) })
+      .then(function (r) { if (!r.ok) throw new Error('send'); return r.json(); })
+      .then(function (res) {
+        Fam.sendBusy = false;
+        if (res && res.name) { Fam.seen[res.name] = 1; famIngest('put', '/messages/' + res.name, payload); }
+        famPrune();
+      })
+      .catch(function () {
+        Fam.sendBusy = false;
+        toast('지금 연결이 안 돼서 보내지 못했어요. 잠시 뒤 다시 해 봐요.');
+      });
+  }
+
+  function famLogSys(text) {
+    if (!Fam.code) return;
+    var payload = { role: Fam.role, sys: true, text: String(text).slice(0, 120), at: Date.now() };
+    fetch(famBase() + '/messages.json', { method: 'POST', body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) { if (res && res.name) { Fam.seen[res.name] = 1; famIngest('put', '/messages/' + res.name, payload); } })
+      .catch(function () { /* 무시 */ });
+  }
+
+  function famPrune() {
+    var msgs = famMessages();
+    if (msgs.length <= 150) return;
+    var upd = {};
+    msgs.slice(0, msgs.length - 150).forEach(function (m) { upd['messages/' + m.id] = null; });
+    fetch(famBase() + '.json', { method: 'PATCH', body: JSON.stringify(upd) }).catch(function () { /* 무시 */ });
+  }
+
+  function famSetMood(m) {
+    if (!Fam.code) { toast('먼저 가족 코드로 연결해 줘'); famOpenSheet(); return; }
+    var cur = famMood();
+    if (cur && cur.key === m.key && cur.role === Fam.role) return;
+    var payload = { key: m.key, emoji: m.emoji, label: m.label, role: Fam.role, at: Date.now() };
+    famIngest('put', '/mood', payload);
+    fetch(famBase() + '/mood.json', { method: 'PUT', body: JSON.stringify(payload) }).catch(function () { /* 무시 */ });
+    if (state.settings.sound) { try { Sound.tick(); } catch (e) { /* 무시 */ } }
+    var meta = famRoleMeta(Fam.role);
+    famLogSys(meta.name + ' 기분 : ' + m.emoji + ' ' + m.label);
+    famSyncDaily();
+  }
+
+  /* --- 오늘 진행 상황 공유 (시윤이 기기에서) --- */
+  function famSyncDaily() {
+    if (typeof Fam === 'undefined' || !Fam.code || Fam.role !== 'siyoon') return;
+    var d = dateKey(), doneMap = {};
+    state.routines.forEach(function (r) { if (state.today.done && state.today.done[r.id]) doneMap[r.id] = 1; });
+    var card = (state.cards.lastDraw === d && state.cards.lastCard && cardByKey(state.cards.lastCard)) ? state.cards.lastCard : '';
+    var m = famMood();
+    var payload = {
+      date: d, done: doneMap, doneCount: doneCount(), total: state.routines.length,
+      card: card, stamps: state.totalStamps || 0, role: 'siyoon', at: Date.now(),
+      mood: m ? { key: m.key, emoji: m.emoji, label: m.label, role: m.role } : null
+    };
+    var sig = JSON.stringify(doneMap) + '|' + card + '|' + payload.doneCount + '|' + (m ? m.key + m.role : '');
+    if (sig === Fam.lastSig) return;
+    Fam.lastSig = sig;
+    if (Fam.dailyTimer) window.clearTimeout(Fam.dailyTimer);
+    Fam.dailyTimer = window.setTimeout(function () {
+      if (!Fam.code || Fam.role !== 'siyoon') return;
+      fetch(famBase() + '/daily/' + d + '.json', { method: 'PUT', body: JSON.stringify(payload) }).catch(function () { /* 무시 */ });
+      famIngest('put', '/daily/' + d, payload);
+    }, 700);
+  }
+
+  /* --- 연결 --- */
+  function famDisconnect() {
+    if (Fam.es) { try { Fam.es.close(); } catch (e) { /* 무시 */ } Fam.es = null; }
+    Fam.live = false;
+    Fam.ready = false;
+  }
+
+  function famFetchRoom(silent) {
+    fetch(famBase() + '.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('read');
+      return r.json();
+    }).then(function (data) {
+      if (!Fam.code) return;
+      Fam.room = (data && typeof data === 'object') ? data : {};
+      if (!Fam.ready) { Fam.ready = true; Fam.readyAt = Date.now(); }
+      famChanged();
+    }).catch(function () {
+      Fam.live = false;
+      if (!silent) famRenderBar();
+    });
+  }
+
+  function famConnect() {
+    famDisconnect();
+    if (!Fam.code) { famRenderBar(); if (famOpen) famRenderSheet(); return; }
+    Fam.room = {}; Fam.seen = {}; Fam.live = false; Fam.ready = false; Fam.readyAt = Date.now();
+    famFetchRoom(false);
+
+    if (window.EventSource) {
+      try {
+        var es = new EventSource(famBase() + '.json');
+        Fam.es = es;
+        es.addEventListener('open', function () { Fam.live = true; famRenderBar(); if (famOpen) famRenderSheet(); });
+        es.addEventListener('put', function (e) { famSse('put', e); });
+        es.addEventListener('patch', function (e) { famSse('patch', e); });
+        es.addEventListener('error', function () { Fam.live = false; famRenderBar(); });
+      } catch (e) { Fam.es = null; }
+    }
+
+    if (Fam.pollTimer) window.clearInterval(Fam.pollTimer);
+    Fam.pollTimer = window.setInterval(function () {
+      if (!Fam.code || Fam.live || document.hidden) return;
+      famFetchRoom(true);
+    }, 20000);
+
+    famRenderBar();
+    if (famOpen) famRenderSheet();
+  }
+
+  function famSse(kind, e) {
+    var p;
+    try { p = JSON.parse(e.data); } catch (err) { return; }
+    if (!p || typeof p !== 'object') return;
+    var path = (typeof p.path === 'string') ? p.path : '/';
+    var data = ('data' in p) ? p.data : p;
+    Fam.live = true;
+    if (!Fam.ready) { Fam.ready = true; Fam.readyAt = Date.now(); }
+    famIngest(kind, path, data);
+  }
+
+  function famApplyCode(raw) {
+    var code = String(raw || '').trim();
+    if (!famValidCode(code)) {
+      toast('영문·숫자 4자 이상으로 코드를 정해 줘 (예: siyoon0829)');
+      return false;
+    }
+    Fam.code = code;
+    famStore(FAM_CODE_KEY, code);
+    Fam.lastSig = '';
+    famConnect();
+    famRenderSheet();
+    toast('가족 방에 연결했어요! 이제 실시간으로 함께 보여요.');
+    return true;
+  }
+
+  function famInviteUrl() {
+    var base = 'https://jidpfks-alt.github.io/Siyoon-dashboard/';
+    if (location.protocol === 'http:' || location.protocol === 'https:') base = location.origin + location.pathname;
+    return base + '?code=' + encodeURIComponent(Fam.code);
+  }
+
+  function famCopy(text) {
+    var ok = function () { toast('초대 링크를 복사했어요! 카톡으로 보내 주세요.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () { famCopyFallback(text, ok); });
+    } else famCopyFallback(text, ok);
+  }
+  function famCopyFallback(text, ok) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, 9999);
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      ok();
+    } catch (e) { toast('링크 칸을 길게 눌러 직접 복사해 줘'); }
+  }
+
+  /* --- 그리기 --- */
+  function famMoodHTML(cls) {
+    var cur = famMood();
+    return FAM_MOODS.map(function (m) {
+      var on = (cur && cur.key === m.key) ? ' on' : '';
+      return '<button type="button" class="' + cls + on + '" data-mood="' + m.key + '">' +
+        '<span class="emo">' + m.emoji + '</span><span class="lab">' + m.label + '</span></button>';
+    }).join('');
+  }
+  function famQuickHTML() {
+    return FAM_QUICK.map(function (q) {
+      return '<button type="button" data-quick="' + esc(q) + '">' + esc(q) + '</button>';
+    }).join('');
+  }
+
+  function famRenderBar() {
+    var setup = $('#famSetup'), live = $('#famLive');
+    if (!setup || !live) return;
+    var connected = !!Fam.code;
+    setup.classList.toggle('hidden', connected);
+    live.classList.toggle('hidden', !connected);
+    famBadge();
+    if (!connected) return;
+
+    var meta = famRoleMeta(Fam.role);
+    var chip = $('#famRoleChip');
+    if (chip) chip.textContent = meta.emoji + ' ' + meta.name;
+
+    var st = $('#famStatus');
+    if (st) {
+      st.className = 'fam-status' + (Fam.live ? ' on' : (Fam.ready ? ' err' : ''));
+      var lbl = st.lastElementChild;
+      if (lbl) lbl.textContent = Fam.live ? '실시간 연결' : (Fam.ready ? '연결 끊김 · 다시 시도' : '연결 중…');
+    }
+
+    var mood = famMood();
+    var badge = $('#famMoodBadge'), now = $('#famMoodNow');
+    if (mood) {
+      if (badge) badge.textContent = mood.emoji || '🙂';
+      if (now) now.textContent = (mood.label || '기분') + ' · ' + famRoleMeta(mood.role).name;
+    } else {
+      if (badge) badge.textContent = '🙂';
+      if (now) now.textContent = '오늘 기분은?';
+    }
+
+    var mb = $('#famMoods');
+    if (mb) mb.innerHTML = famMoodHTML('fam-mood');
+    var qb = $('#famQuick');
+    if (qb) qb.innerHTML = famQuickHTML();
+
+    var mini = $('#famMini');
+    if (mini) {
+      var last = famMessages().filter(function (m) { return !m.sys; }).slice(-4);
+      mini.innerHTML = last.length
+        ? last.map(function (m) {
+            var rm = famRoleMeta(m.role);
+            return '<div class="fam-line"><span class="who ' + m.role + '">' + rm.emoji + ' ' + rm.name + '</span><span class="txt">' + esc(m.text) + '</span></div>';
+          }).join('')
+        : '<div class="fam-mini-empty">아직 인사가 없어요. 첫 마디를 남겨 봐요!</div>';
+      mini.scrollTop = mini.scrollHeight;
+    }
+
+    var prog = $('#famProg');
+    if (prog) {
+      var d = famTodayDaily();
+      if (d) {
+        var c = d.card ? cardByKey(d.card) : null;
+        prog.textContent = '시윤이 오늘 ' + (Number(d.doneCount) || 0) + '/' + (Number(d.total) || state.routines.length) +
+          ' 도장' + (c ? ' · 카드 ' + c.name : '') + (d.mood && d.mood.emoji ? ' · ' + d.mood.emoji : '');
+      } else {
+        prog.textContent = Fam.role === 'siyoon' ? '오늘 진행을 아직 안 올렸어요' : '시윤이 진행을 기다리는 중…';
+      }
+    }
+  }
+
+  function famRenderSheet() {
+    if (!$('#family')) return;
+    var pill = $('#famCodePill');
+    if (pill) {
+      pill.textContent = Fam.code ? ('코드 ' + Fam.code) : '연결 안 됨';
+      pill.classList.toggle('on', !!Fam.code);
+    }
+    var cs = $('#famConnectSec'), is = $('#famInfoSec');
+    if (cs) cs.classList.toggle('hidden', !!Fam.code);
+    if (is) is.classList.toggle('hidden', !Fam.code);
+    var needs = document.querySelectorAll('#family .fam-needs-code');
+    for (var i = 0; i < needs.length; i++) needs[i].classList.toggle('hidden', !Fam.code);
+
+    if (Fam.code) {
+      var sh = $('#famCodeShow'); if (sh) sh.textContent = Fam.code;
+      var ss = $('#famStateShow');
+      if (ss) ss.textContent = Fam.live ? '실시간 연결됨 ●' : (Fam.ready ? '연결됨 · 다시 연결 중…' : '연결 중…');
+      var inv = $('#famInviteInput'); if (inv) inv.value = famInviteUrl();
+    }
+    var sf = $('#setFamState');
+    if (sf) sf.textContent = Fam.code ? ('연결됨 · ' + Fam.code) : '연결 안 됨';
+
+    var roles = $('#famRoles');
+    if (roles) {
+      roles.innerHTML = ['mom', 'dad', 'siyoon'].map(function (r) {
+        var m = FAM_ROLES[r];
+        return '<button type="button" class="fam-role' + (Fam.role === r ? ' on' : '') + '" data-role="' + r + '">' +
+          '<span class="emo">' + m.emoji + '</span><span class="nm">' + m.name + '</span></button>';
+      }).join('');
+    }
+    var big = $('#famBigMoods');
+    if (big) big.innerHTML = famMoodHTML('fam-big-mood');
+    var q2 = $('#famQuick2');
+    if (q2) q2.innerHTML = famQuickHTML();
+
+    var tts = $('#famTtsToggle');
+    if (tts) tts.checked = !!Fam.tts;
+
+    var chat = $('#famChat');
+    if (chat) {
+      var msgs = famMessages().slice(-30);
+      var stick = (chat.scrollHeight - chat.scrollTop - chat.clientHeight) < 70 || !chat.getAttribute('data-init');
+      chat.innerHTML = msgs.length ? msgs.map(function (m) {
+        if (m.sys) return '<div class="msg sys"><span class="msg-sys">' + esc(m.text) + '</span></div>';
+        var rm = famRoleMeta(m.role), mine = m.role === Fam.role;
+        var t = m.at ? new Date(m.at) : null;
+        var hh = t ? (pad2(t.getHours()) + ':' + pad2(t.getMinutes())) : '';
+        return '<div class="msg ' + (mine ? 'me' : ('other ' + m.role)) + '">' +
+          '<div class="msg-top">' + rm.emoji + ' ' + rm.name + (hh ? ' · ' + hh : '') + '</div>' +
+          '<div class="msg-bubble">' + esc(m.text) + '</div></div>';
+      }).join('') : '<div class="fam-chat-empty">아직 대화가 없어요.<br>먼저 인사를 건네 볼까요?</div>';
+      chat.setAttribute('data-init', '1');
+      if (stick) chat.scrollTop = chat.scrollHeight;
+    }
+  }
+
+  function famRenderAll() { famRenderBar(); if (famOpen) famRenderSheet(); }
+
+  function famOpenSheet(askRole) {
+    var m = $('#family');
+    if (!m) return;
+    Fam.unread = 0;
+    famBadge();
+    var ft = $('#famToast');
+    if (ft) ft.classList.remove('show');
+    famRenderSheet();
+    m.classList.add('open');
+    famOpen = true;
+    if (!Fam.code) {
+      var i = $('#famCodeInput');
+      if (i) { i.value = famGet(FAM_CODE_KEY) || ''; }
+    }
+    if (askRole) {
+      var rs = $('#famRoles');
+      if (rs && rs.scrollIntoView) { try { rs.scrollIntoView({ block: 'center' }); } catch (e) { /* 무시 */ } }
+    }
+  }
+  function famCloseSheet() {
+    var m = $('#family');
+    if (m) m.classList.remove('open');
+    famOpen = false;
+  }
+
+  function famBtnFrom(e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.tagName === 'BUTTON') return t;
+      t = t.parentNode;
+    }
+    return null;
+  }
+
+  function famBind() {
+    if ($('#famBtn')) $('#famBtn').addEventListener('click', function () { famOpenSheet(); });
+    if ($('#famSetupBtn')) $('#famSetupBtn').addEventListener('click', function () { famOpenSheet(); });
+    if ($('#famOpenBtn')) $('#famOpenBtn').addEventListener('click', function () { famOpenSheet(); });
+    if ($('#famRoleChip')) {
+      $('#famRoleChip').addEventListener('click', function () { famOpenSheet(true); });
+      $('#famRoleChip').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') famOpenSheet(true); });
+    }
+    if ($('#famToast')) $('#famToast').addEventListener('click', function () { $('#famToast').classList.remove('show'); famOpenSheet(); });
+    if ($('#openFamilyFromSet')) $('#openFamilyFromSet').addEventListener('click', function () { closeSettings(); famOpenSheet(); });
+    if ($('#closeFamily')) $('#closeFamily').addEventListener('click', famCloseSheet);
+    if ($('#family')) {
+      $('#family').addEventListener('click', function (e) { if (e.target === $('#family')) famCloseSheet(); });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && famOpen) famCloseSheet();
+    });
+
+    if ($('#famConnectBtn')) $('#famConnectBtn').addEventListener('click', function () {
+      var i = $('#famCodeInput');
+      famApplyCode(i ? i.value : '');
+    });
+    if ($('#famCodeInput')) $('#famCodeInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); famApplyCode(e.target.value); }
+    });
+    if ($('#famSuggestBtn')) $('#famSuggestBtn').addEventListener('click', function () {
+      var i = $('#famCodeInput');
+      if (i) i.value = 'siyoon0829';
+      famApplyCode('siyoon0829');
+    });
+    if ($('#famCopyBtn')) $('#famCopyBtn').addEventListener('click', function () {
+      if (!Fam.code) return;
+      famCopy(famInviteUrl());
+    });
+    if ($('#famInviteInput')) $('#famInviteInput').addEventListener('click', function (e) { e.target.select(); });
+    if ($('#famDisconnectBtn')) $('#famDisconnectBtn').addEventListener('click', function () {
+      if (!window.confirm('가족 연결을 끊을까요? 이 기기에서만 끊기고 대화 기록은 그대로 남아요.')) return;
+      Fam.code = '';
+      famStore(FAM_CODE_KEY, '');
+      Fam.room = {}; Fam.seen = {}; Fam.lastSig = ''; Fam.unread = 0;
+      famDisconnect();
+      if (Fam.pollTimer) { window.clearInterval(Fam.pollTimer); Fam.pollTimer = 0; }
+      famRenderBar(); famRenderSheet();
+      toast('가족 연결을 끊었어요');
+    });
+    if ($('#famTtsToggle')) $('#famTtsToggle').addEventListener('change', function (e) {
+      Fam.tts = !!e.target.checked;
+      famStore(FAM_TTS_KEY, Fam.tts ? '1' : '');
+      if (Fam.tts) famSpeak('이제 새 소식을 읽어 줄게요');
+    });
+
+    var sendWrap = function (inputSel) {
+      var inp = $(inputSel);
+      if (!inp) return;
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); famSend(inp.value); inp.value = ''; }
+      });
+    };
+    sendWrap('#famInput');
+    sendWrap('#famInput2');
+    if ($('#famSend')) $('#famSend').addEventListener('click', function () {
+      famSend($('#famInput').value); $('#famInput').value = '';
+    });
+    if ($('#famSend2')) $('#famSend2').addEventListener('click', function () {
+      famSend($('#famInput2').value); $('#famInput2').value = '';
+    });
+
+    var clickWrap = function (sel, attr, handler) {
+      var box = $(sel);
+      if (!box) return;
+      box.addEventListener('click', function (e) {
+        var b = famBtnFrom(e);
+        if (!b || !b.getAttribute(attr)) return;
+        handler(b.getAttribute(attr));
+      });
+    };
+    var onMood = function (key) {
+      var m = null;
+      FAM_MOODS.forEach(function (x) { if (x.key === key) m = x; });
+      if (m) famSetMood(m);
+    };
+    clickWrap('#famMoods', 'data-mood', onMood);
+    clickWrap('#famBigMoods', 'data-mood', onMood);
+    var onQuick = function (txt) {
+      famSend(txt);
+    };
+    clickWrap('#famQuick', 'data-quick', onQuick);
+    clickWrap('#famQuick2', 'data-quick', onQuick);
+    clickWrap('#famRoles', 'data-role', function (r) {
+      if (!FAM_ROLES[r]) return;
+      Fam.role = r;
+      famStore(FAM_ROLE_KEY, r);
+      Fam.lastSig = '';
+      famRenderBar(); famRenderSheet();
+      toast('이제 ' + FAM_ROLES[r].emoji + ' ' + FAM_ROLES[r].name + '로 말해요');
+      famSyncDaily();
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden || !Fam.code) return;
+      if (!Fam.es || Fam.es.readyState === 2) famConnect();
+      else if (!Fam.ready) famFetchRoom(true);
+    });
+  }
+
+  function famInit() {
+    var savedRole = famGet(FAM_ROLE_KEY);
+    Fam.role = FAM_ROLES[savedRole] ? savedRole : 'siyoon';
+    Fam.tts = famGet(FAM_TTS_KEY) === '1';
+    var savedCode = famGet(FAM_CODE_KEY);
+    var q = famQueryCode();
+    var joined = false;
+    if (q && famValidCode(q)) {
+      Fam.code = String(q).trim();
+      famStore(FAM_CODE_KEY, Fam.code);
+      joined = !savedCode;
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* 무시 */ }
+    } else if (savedCode && famValidCode(savedCode)) {
+      Fam.code = savedCode.trim();
+    }
+    famBind();
+    if (Fam.code) famConnect(); else famRenderAll();
+    if (joined) {
+      window.setTimeout(function () { famOpenSheet(true); }, 700);
+      toast('가족 방에 들어왔어요! 누구세요?');
+    }
+  }
+
   /* ================= 시작 ================= */
   function boot() {
     $('#brandBall').innerHTML = BALL_SVG;
@@ -3626,6 +4525,7 @@ h1,h2,h3,p{margin:0;}
     tick();
     loadWeather();
     window.setInterval(loadWeather, 30 * 60 * 1000);
+    famInit();
 
     if (state.settings.wake) {
       setWakeBadge(wakeState);
