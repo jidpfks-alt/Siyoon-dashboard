@@ -2143,9 +2143,32 @@ h1,h2,h3,p{margin:0;}
     updateProgress();
   }
 
+  function isRoutineClosed() {
+    var bed = (state.settings && state.settings.bed) || '22:00';
+    var m = /^(\d{1,2}):(\d{2})$/.exec(bed);
+    var bedMin = m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : 22 * 60;
+    var now = new Date();
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    return nowMin >= bedMin || nowMin < 300;
+  }
+
+  function bedLabelText() {
+    var bed = (state.settings && state.settings.bed) || '22:00';
+    var m = /^(\d{1,2}):(\d{2})$/.exec(bed);
+    if (!m) return '10시';
+    var h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+    var h12 = h > 12 ? h - 12 : h;
+    return min ? (h12 + '시 ' + min + '분') : (h12 + '시');
+  }
+
   function toggleRoutine(id, btn) {
     Sound.ensure();
     var was = !!state.today.done[id];
+    if (!was && isRoutineClosed()) {
+      Sound.uncheck();
+      toast('🌙 밤 ' + bedLabelText() + '가 지나서 오늘은 도장을 찍을 수 없어요!');
+      return;
+    }
     if (was) {
       delete state.today.done[id];
       state.totalStamps = Math.max(0, state.totalStamps - 1);
@@ -2201,6 +2224,8 @@ h1,h2,h3,p{margin:0;}
     var ms = $('#masterSub');
     if (total > 0 && n === total) {
       ms.textContent = '오늘도 마스터! 정말 멋졌어 🎉 (지금까지 ' + state.masterDays + '번)';
+    } else if (isRoutineClosed()) {
+      ms.textContent = '🌙 밤 ' + bedLabelText() + ' 마감! 내일 일찍 도전해 보자~';
     } else if (n > 0) {
       ms.textContent = (total - n) + '개만 더 모으면 마스터!';
     } else {
@@ -2235,6 +2260,7 @@ h1,h2,h3,p{margin:0;}
   }
 
   function maybeCelebrate() {
+    if (isRoutineClosed()) return;
     var total = state.routines.length;
     if (!total) return;
     if (doneCount() !== total) return;
