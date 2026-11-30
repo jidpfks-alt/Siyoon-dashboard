@@ -2025,6 +2025,7 @@ h1,h2,h3,p{margin:0;}
     if (!skipFamSync) {
       famSyncDaily();
       famSyncConfig();
+      famSyncDex();
     }
   }
 
@@ -3934,7 +3935,7 @@ h1,h2,h3,p{margin:0;}
     code: '', role: 'siyoon', tts: false,
     room: {}, es: null, live: false, ready: false, readyAt: 0,
     seen: {}, unread: 0, sendBusy: false,
-    dailyTimer: 0, cfgTimer: 0, lastSig: '', lastCfgSig: '', pollTimer: 0, toastTimer: 0
+    dailyTimer: 0, cfgTimer: 0, dexTimer: 0, lastSig: '', lastCfgSig: '', lastDexSig: '', pollTimer: 0, toastTimer: 0
   };
   var famOpen = false;
 
@@ -4120,9 +4121,78 @@ h1,h2,h3,p{margin:0;}
     updateProgress();
   }
 
+  function famDexSig(owned, stamps, master, lastDraw, lastCard) {
+    return JSON.stringify({ o: owned || {}, s: stamps || 0, m: master || 0, d: lastDraw || '', c: lastCard || '' });
+  }
+  function famApplyDex() {
+    var remote = Fam.room && Fam.room.dex;
+    var localOwned = (state.cards && state.cards.owned) || {};
+    var localHas = Object.keys(localOwned).length > 0 || (state.totalStamps || 0) > 0 || (state.masterDays || 0) > 0;
+    if (!remote || typeof remote !== 'object') {
+      if (Fam.ready && localHas) famSyncDex(true);
+      return;
+    }
+    var rOwned = (remote.owned && typeof remote.owned === 'object') ? remote.owned : {};
+    var merged = {};
+    Object.keys(localOwned).forEach(function (k) { if (localOwned[k]) merged[k] = localOwned[k]; });
+    var localChanged = false;
+    var remoteMissing = false;
+    Object.keys(rOwned).forEach(function (k) {
+      if (rOwned[k] && !merged[k]) { merged[k] = rOwned[k]; localChanged = true; }
+    });
+    Object.keys(merged).forEach(function (k) {
+      if (merged[k] && !rOwned[k]) remoteMissing = true;
+    });
+    var nextStamps = Math.max(state.totalStamps || 0, typeof remote.totalStamps === 'number' ? remote.totalStamps : 0);
+    var nextMaster = Math.max(state.masterDays || 0, typeof remote.masterDays === 'number' ? remote.masterDays : 0);
+    if (nextStamps !== (state.totalStamps || 0) || nextMaster !== (state.masterDays || 0)) localChanged = true;
+    if ((state.totalStamps || 0) > (remote.totalStamps || 0) || (state.masterDays || 0) > (remote.masterDays || 0)) remoteMissing = true;
+    if (remote.lastDraw === dateKey() && remote.lastCard && cardByKey(remote.lastCard) && state.cards.lastCard !== remote.lastCard) {
+      state.cards.lastDraw = remote.lastDraw;
+      state.cards.lastCard = remote.lastCard;
+      localChanged = true;
+    }
+    if (localChanged) {
+      state.cards.owned = merged;
+      state.totalStamps = nextStamps;
+      state.masterDays = nextMaster;
+      Fam.lastDexSig = famDexSig(merged, nextStamps, nextMaster, state.cards.lastDraw, state.cards.lastCard);
+      save(true);
+      updateProgress();
+      updateDexBadge();
+      renderDexSettings();
+      if (dexOpen) renderDex();
+    }
+    if (remoteMissing && Fam.ready) famSyncDex(true);
+  }
+  function famSyncDex(force) {
+    if (typeof Fam === 'undefined' || !Fam.code) return;
+    var owned = (state.cards && state.cards.owned) || {};
+    var sig = famDexSig(owned, state.totalStamps, state.masterDays, state.cards.lastDraw, state.cards.lastCard);
+    if (!force && sig === Fam.lastDexSig) return;
+    if (!force && !Fam.room.dex && !Object.keys(owned).length && !(state.totalStamps || 0) && !(state.masterDays || 0)) return;
+    Fam.lastDexSig = sig;
+    if (Fam.dexTimer) window.clearTimeout(Fam.dexTimer);
+    Fam.dexTimer = window.setTimeout(function () {
+      if (!Fam.code) return;
+      var payload = {
+        owned: owned,
+        lastDraw: state.cards.lastDraw || '',
+        lastCard: state.cards.lastCard || '',
+        totalStamps: state.totalStamps || 0,
+        masterDays: state.masterDays || 0,
+        role: Fam.role,
+        at: Date.now()
+      };
+      fetch(famBase() + '/dex.json', { method: 'PUT', body: JSON.stringify(payload) }).catch(function () { /* 무시 */ });
+      famIngest('put', '/dex', payload);
+    }, 250);
+  }
+
   function famChanged() {
     famCheckNew();
     famApplyConfig();
+    famApplyDex();
     famApplyDaily();
     famRenderBar();
     if (famOpen) famRenderSheet();
@@ -4316,9 +4386,11 @@ h1,h2,h3,p{margin:0;}
     famStore(FAM_CODE_KEY, code);
     Fam.lastSig = '';
     Fam.lastCfgSig = '';
+    Fam.lastDexSig = '';
     famConnect();
     famSyncDaily();
     famSyncConfig();
+    famSyncDex();
     famRenderSheet();
     toast('가족 방에 연결했어요! 이제 실시간으로 함께 보여요.');
     return true;
