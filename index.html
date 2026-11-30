@@ -4189,6 +4189,7 @@ h1,h2,h3,p{margin:0;}
     famStore(FAM_CODE_KEY, code);
     Fam.lastSig = '';
     famConnect();
+    famSyncDaily();
     famRenderSheet();
     toast('가족 방에 연결했어요! 이제 실시간으로 함께 보여요.');
     return true;
