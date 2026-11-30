@@ -2020,9 +2020,9 @@ h1,h2,h3,p{margin:0;}
     return defaultState();
   }
 
-  function save() {
+  function save(skipFamSync) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 무시 */ }
-    famSyncDaily();
+    if (!skipFamSync) famSyncDaily();
   }
 
   state = loadState();
@@ -3996,8 +3996,44 @@ h1,h2,h3,p{margin:0;}
     return (d && typeof d === 'object') ? d : null;
   }
 
+  function famApplyDaily() {
+    var remote = famTodayDaily();
+    if (!remote) return;
+    var d = dateKey();
+    var rDone = (remote.done && typeof remote.done === 'object') ? remote.done : {};
+    var changed = false;
+    var nextDone = {};
+    state.routines.forEach(function (r) {
+      var on = !!rDone[r.id];
+      var was = !!(state.today.done && state.today.done[r.id]);
+      if (on) nextDone[r.id] = true;
+      if (on !== was) changed = true;
+    });
+    var rCard = (remote.card && cardByKey(remote.card)) ? remote.card : '';
+    var curCard = (state.cards.lastDraw === d && state.cards.lastCard) ? state.cards.lastCard : '';
+    if (rCard && rCard !== curCard) {
+      state.cards.lastDraw = d;
+      state.cards.lastCard = rCard;
+      if (!state.cards.owned) state.cards.owned = {};
+      state.cards.owned[rCard] = true;
+      changed = true;
+    }
+    if (!changed) return;
+    state.today.date = d;
+    state.today.done = nextDone;
+    if (typeof remote.stamps === 'number' && remote.stamps >= 0) state.totalStamps = remote.stamps;
+    var m = famMood();
+    var doneMap = {};
+    state.routines.forEach(function (r) { if (nextDone[r.id]) doneMap[r.id] = 1; });
+    Fam.lastSig = JSON.stringify(doneMap) + '|' + (rCard || curCard) + '|' + doneCount() + '|' + (m ? m.key + m.role : '');
+    save(true);
+    renderRoutines();
+    updateProgress();
+  }
+
   function famChanged() {
     famCheckNew();
+    famApplyDaily();
     famRenderBar();
     if (famOpen) famRenderSheet();
   }
@@ -4096,16 +4132,16 @@ h1,h2,h3,p{margin:0;}
     famSyncDaily();
   }
 
-  /* --- 오늘 진행 상황 공유 (시윤이 기기에서) --- */
+  /* --- 오늘 진행 상황 공유 (연결된 모든 기기 실시간 동기화) --- */
   function famSyncDaily() {
-    if (typeof Fam === 'undefined' || !Fam.code || Fam.role !== 'siyoon') return;
+    if (typeof Fam === 'undefined' || !Fam.code) return;
     var d = dateKey(), doneMap = {};
     state.routines.forEach(function (r) { if (state.today.done && state.today.done[r.id]) doneMap[r.id] = 1; });
     var card = (state.cards.lastDraw === d && state.cards.lastCard && cardByKey(state.cards.lastCard)) ? state.cards.lastCard : '';
     var m = famMood();
     var payload = {
       date: d, done: doneMap, doneCount: doneCount(), total: state.routines.length,
-      card: card, stamps: state.totalStamps || 0, role: 'siyoon', at: Date.now(),
+      card: card, stamps: state.totalStamps || 0, role: Fam.role, at: Date.now(),
       mood: m ? { key: m.key, emoji: m.emoji, label: m.label, role: m.role } : null
     };
     var sig = JSON.stringify(doneMap) + '|' + card + '|' + payload.doneCount + '|' + (m ? m.key + m.role : '');
@@ -4113,10 +4149,10 @@ h1,h2,h3,p{margin:0;}
     Fam.lastSig = sig;
     if (Fam.dailyTimer) window.clearTimeout(Fam.dailyTimer);
     Fam.dailyTimer = window.setTimeout(function () {
-      if (!Fam.code || Fam.role !== 'siyoon') return;
+      if (!Fam.code) return;
       fetch(famBase() + '/daily/' + d + '.json', { method: 'PUT', body: JSON.stringify(payload) }).catch(function () { /* 무시 */ });
       famIngest('put', '/daily/' + d, payload);
-    }, 700);
+    }, 200);
   }
 
   /* --- 연결 --- */
