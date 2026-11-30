@@ -3916,6 +3916,11 @@ h1,h2,h3,p{margin:0;}
   function famBase() { return FAM_DB + '/family/' + encodeURIComponent(famRoomKey()); }
   function famValidCode(raw) { return /^[A-Za-z0-9_-]{4,40}$/.test(String(raw || '').trim()); }
   function famRoleMeta(r) { return FAM_ROLES[r] || FAM_ROLES.siyoon; }
+  function famRo(name) {
+    var s = String(name || ''), c = s.charCodeAt(s.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) ? '으로' : '로';
+    return '로';
+  }
   function famQueryCode() {
     try { return new URLSearchParams(location.search).get('code') || ''; } catch (e) { return ''; }
   }
@@ -4474,7 +4479,8 @@ h1,h2,h3,p{margin:0;}
       famStore(FAM_ROLE_KEY, r);
       Fam.lastSig = '';
       famRenderBar(); famRenderSheet();
-      toast('이제 ' + FAM_ROLES[r].emoji + ' ' + FAM_ROLES[r].name + '로 말해요');
+      var rm = FAM_ROLES[r];
+      toast('이제 ' + rm.emoji + ' ' + rm.name + famRo(rm.name) + ' 말해요');
       famSyncDaily();
     });
 
@@ -4502,6 +4508,7 @@ h1,h2,h3,p{margin:0;}
     }
     famBind();
     if (Fam.code) famConnect(); else famRenderAll();
+    if (Fam.code) famSyncDaily();
     if (joined) {
       window.setTimeout(function () { famOpenSheet(true); }, 700);
       toast('가족 방에 들어왔어요! 누구세요?');
