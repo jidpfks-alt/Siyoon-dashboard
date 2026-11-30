@@ -2022,7 +2022,10 @@ h1,h2,h3,p{margin:0;}
 
   function save(skipFamSync) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* 무시 */ }
-    if (!skipFamSync) famSyncDaily();
+    if (!skipFamSync) {
+      famSyncDaily();
+      famSyncConfig();
+    }
   }
 
   state = loadState();
@@ -3905,7 +3908,7 @@ h1,h2,h3,p{margin:0;}
     code: '', role: 'siyoon', tts: false,
     room: {}, es: null, live: false, ready: false, readyAt: 0,
     seen: {}, unread: 0, sendBusy: false,
-    dailyTimer: 0, lastSig: '', pollTimer: 0, toastTimer: 0
+    dailyTimer: 0, cfgTimer: 0, lastSig: '', lastCfgSig: '', pollTimer: 0, toastTimer: 0
   };
   var famOpen = false;
 
@@ -3996,11 +3999,66 @@ h1,h2,h3,p{margin:0;}
     return (d && typeof d === 'object') ? d : null;
   }
 
+  function famConfigSig(r, p, e) {
+    return JSON.stringify({ r: r || [], p: p || [], e: e || [] });
+  }
+  function famDefaultConfigSig() {
+    var d = defaultState();
+    return famConfigSig(d.routines, d.prep, d.events);
+  }
+  function famApplyConfig() {
+    var cfg = Fam.room && Fam.room.config;
+    if (!cfg || typeof cfg !== 'object') {
+      if (Fam.ready && famConfigSig(state.routines, state.prep, state.events) !== famDefaultConfigSig()) {
+        famSyncConfig(true);
+      }
+      return;
+    }
+    if (!Array.isArray(cfg.routines) || !Array.isArray(cfg.prep) || !Array.isArray(cfg.events)) return;
+    var remoteSig = famConfigSig(cfg.routines, cfg.prep, cfg.events);
+    var localSig = famConfigSig(state.routines, state.prep, state.events);
+    var defSig = famDefaultConfigSig();
+    if (remoteSig === defSig && localSig !== defSig) {
+      famSyncConfig(true);
+      return;
+    }
+    if (remoteSig === localSig) { Fam.lastCfgSig = remoteSig; return; }
+    state.routines = cfg.routines.slice();
+    state.prep = cfg.prep.map(function (a) { return Array.isArray(a) ? a.slice() : []; });
+    state.events = cfg.events.slice();
+    Fam.lastCfgSig = remoteSig;
+    save(true);
+    renderRoutines();
+    renderPrep();
+    renderDday(true);
+    updateProgress();
+  }
+  function famSyncConfig(force) {
+    if (typeof Fam === 'undefined' || !Fam.code) return;
+    var sig = famConfigSig(state.routines, state.prep, state.events);
+    if (!force && sig === Fam.lastCfgSig) return;
+    if (!force && !Fam.room.config && sig === famDefaultConfigSig()) return;
+    Fam.lastCfgSig = sig;
+    if (Fam.cfgTimer) window.clearTimeout(Fam.cfgTimer);
+    Fam.cfgTimer = window.setTimeout(function () {
+      if (!Fam.code) return;
+      var payload = {
+        routines: state.routines,
+        prep: state.prep,
+        events: state.events,
+        role: Fam.role,
+        at: Date.now()
+      };
+      fetch(famBase() + '/config.json', { method: 'PUT', body: JSON.stringify(payload) }).catch(function () { /* 무시 */ });
+      famIngest('put', '/config', payload);
+    }, 250);
+  }
   function famApplyDaily() {
     var remote = famTodayDaily();
     if (!remote) return;
     var d = dateKey();
     var rDone = (remote.done && typeof remote.done === 'object') ? remote.done : {};
+    var rPrep = (remote.prep && typeof remote.prep === 'object') ? remote.prep : {};
     var changed = false;
     var nextDone = {};
     state.routines.forEach(function (r) {
@@ -4009,6 +4067,9 @@ h1,h2,h3,p{margin:0;}
       if (on) nextDone[r.id] = true;
       if (on !== was) changed = true;
     });
+    var nextPrep = {};
+    Object.keys(rPrep).forEach(function (k) { if (rPrep[k]) nextPrep[k] = true; });
+    if (JSON.stringify(nextPrep) !== JSON.stringify(state.today.prep || {})) changed = true;
     var rCard = (remote.card && cardByKey(remote.card)) ? remote.card : '';
     var curCard = (state.cards.lastDraw === d && state.cards.lastCard) ? state.cards.lastCard : '';
     if (rCard && rCard !== curCard) {
@@ -4021,18 +4082,21 @@ h1,h2,h3,p{margin:0;}
     if (!changed) return;
     state.today.date = d;
     state.today.done = nextDone;
+    state.today.prep = nextPrep;
     if (typeof remote.stamps === 'number' && remote.stamps >= 0) state.totalStamps = remote.stamps;
     var m = famMood();
     var doneMap = {};
     state.routines.forEach(function (r) { if (nextDone[r.id]) doneMap[r.id] = 1; });
-    Fam.lastSig = JSON.stringify(doneMap) + '|' + (rCard || curCard) + '|' + doneCount() + '|' + (m ? m.key + m.role : '');
+    Fam.lastSig = JSON.stringify(doneMap) + '|' + JSON.stringify(nextPrep) + '|' + (rCard || curCard) + '|' + doneCount() + '|' + (m ? m.key + m.role : '');
     save(true);
     renderRoutines();
+    renderPrep();
     updateProgress();
   }
 
   function famChanged() {
     famCheckNew();
+    famApplyConfig();
     famApplyDaily();
     famRenderBar();
     if (famOpen) famRenderSheet();
@@ -4135,16 +4199,17 @@ h1,h2,h3,p{margin:0;}
   /* --- 오늘 진행 상황 공유 (연결된 모든 기기 실시간 동기화) --- */
   function famSyncDaily() {
     if (typeof Fam === 'undefined' || !Fam.code) return;
-    var d = dateKey(), doneMap = {};
+    var d = dateKey(), doneMap = {}, prepMap = {};
     state.routines.forEach(function (r) { if (state.today.done && state.today.done[r.id]) doneMap[r.id] = 1; });
+    if (state.today.prep) Object.keys(state.today.prep).forEach(function (k) { if (state.today.prep[k]) prepMap[k] = 1; });
     var card = (state.cards.lastDraw === d && state.cards.lastCard && cardByKey(state.cards.lastCard)) ? state.cards.lastCard : '';
     var m = famMood();
     var payload = {
-      date: d, done: doneMap, doneCount: doneCount(), total: state.routines.length,
+      date: d, done: doneMap, prep: prepMap, doneCount: doneCount(), total: state.routines.length,
       card: card, stamps: state.totalStamps || 0, role: Fam.role, at: Date.now(),
       mood: m ? { key: m.key, emoji: m.emoji, label: m.label, role: m.role } : null
     };
-    var sig = JSON.stringify(doneMap) + '|' + card + '|' + payload.doneCount + '|' + (m ? m.key + m.role : '');
+    var sig = JSON.stringify(doneMap) + '|' + JSON.stringify(prepMap) + '|' + card + '|' + payload.doneCount + '|' + (m ? m.key + m.role : '');
     if (sig === Fam.lastSig) return;
     Fam.lastSig = sig;
     if (Fam.dailyTimer) window.clearTimeout(Fam.dailyTimer);
@@ -4224,8 +4289,10 @@ h1,h2,h3,p{margin:0;}
     Fam.code = code;
     famStore(FAM_CODE_KEY, code);
     Fam.lastSig = '';
+    Fam.lastCfgSig = '';
     famConnect();
     famSyncDaily();
+    famSyncConfig();
     famRenderSheet();
     toast('가족 방에 연결했어요! 이제 실시간으로 함께 보여요.');
     return true;
