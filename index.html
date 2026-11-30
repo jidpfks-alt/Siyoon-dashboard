@@ -782,6 +782,7 @@ h1,h2,h3,p{margin:0;}
   height:clamp(98px,14.5vh,140px);
   padding:clamp(6px,1vh,11px) clamp(10px,1.2vw,16px);
 }
+.panel.family.setup-mode{height:auto; min-height:clamp(84px,10.5vh,102px);}
 .fam-bar{flex:1 1 auto; display:flex; align-items:stretch; min-height:0;}
 
 /* 연결 전 */
@@ -4237,6 +4238,8 @@ h1,h2,h3,p{margin:0;}
     var setup = $('#famSetup'), live = $('#famLive');
     if (!setup || !live) return;
     var connected = !!Fam.code;
+    var barEl = $('#familyBar');
+    if (barEl) barEl.classList.toggle('setup-mode', !connected);
     setup.classList.toggle('hidden', connected);
     live.classList.toggle('hidden', !connected);
     famBadge();
