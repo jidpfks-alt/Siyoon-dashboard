@@ -949,7 +949,7 @@ h1,h2,h3,p{margin:0;}
         <span class="dot"></span><span id="wakeText">화면 꺼짐 방지</span>
       </div>
       <button class="icon-btn" id="famBtn" aria-label="가족 소통" title="가족 소통"><span>💬</span><span class="fam-dot hidden" id="famDot"></span></button>
-      <button class="icon-btn dex-btn" id="dexBtn" aria-label="포켓몬 도감" title="포켓몬 도감"><span class="dex-ico">📖</span><span class="dex-btn-txt" id="dexBtnCount">0/28</span></button>
+      <button class="icon-btn dex-btn" id="dexBtn" aria-label="포켓몬 도감" title="포켓몬 도감"><span class="dex-ico">📖</span><span class="dex-btn-txt" id="dexBtnCount">0/60</span></button>
       <button class="icon-btn" id="fsBtn" aria-label="전체화면" title="전체화면">⛶</button>
       <button class="icon-btn" id="settingsBtn" aria-label="설정" title="설정">⚙️</button>
     </div>
@@ -1175,7 +1175,7 @@ h1,h2,h3,p{margin:0;}
       <section class="set-sec">
         <h3>📖 포켓몬 카드 도감</h3>
         <p class="set-hint">오늘의 루틴 6개를 모두 마치면 하루에 한 장, 포켓몬 카드를 받아요. 아직 만나지 못한 포켓몬이 먼저 나와서 매일 새로운 친구를 모을 수 있어요. 획득한 날짜도 도감에 저장돼요.</p>
-        <div class="set-row"><span>모은 카드</span><b id="setDexCount">0 / 28</b></div>
+        <div class="set-row"><span>모은 카드</span><b id="setDexCount">0 / 60</b></div>
         <div class="set-row"><span>오늘 받은 카드</span><b id="setTodayCard">아직 없음</b></div>
         <button class="btn block" id="openDexFromSet">📖 도감 열어 보기</button>
         <button class="btn block warn" id="redrawToday">오늘 카드 다시 뽑기 (테스트)</button>
@@ -1220,7 +1220,7 @@ h1,h2,h3,p{margin:0;}
   <div class="sheet dex-sheet" role="dialog" aria-modal="true" aria-label="포켓몬 도감">
     <div class="sheet-head">
       <h2>📖 포켓몬 도감</h2>
-      <span class="dex-count" id="dexCount">0 / 28</span>
+      <span class="dex-count" id="dexCount">0 / 60</span>
       <button class="icon-btn" id="closeDex" aria-label="닫기">✕</button>
     </div>
     <div class="sheet-body">
@@ -1361,8 +1361,26 @@ h1,h2,h3,p{margin:0;}
   var DAY_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 
   var POKE_NAMES = {
-    pikachu: '피카츄', charmander: '파이리', squirtle: '꼬부기',
-    bulbasaur: '이상해씨', eevee: '이브이', jigglypuff: '푸린', snorlax: '잠만보'
+    pikachu: '피카츄', eevee: '이브이', charmander: '파이리',
+    squirtle: '꼬부기', bulbasaur: '이상해씨', jigglypuff: '푸린',
+    snorlax: '잠만보', meowth: '나옹', psyduck: '고라파덕',
+    gengar: '팬텀', mew: '뮤', ditto: '메타몽',
+    chikorita: '치코리타', cyndaquil: '브케인', totodile: '리아코',
+    togepi: '토게피', pichu: '피츄', marill: '마릴',
+    lugia: '루기아', gardevoir: '가디안', piplup: '팽도리',
+    turtwig: '모부기', chimchar: '불꽃숭이', lucario: '루카리오',
+    dratini: '미뇽', sylveon: '님피아', minccino: '치라미',
+    mewtwo: '뮤츠', charizard: '리자몽', blastoise: '거북왕',
+    venusaur: '이상해꽃', gyarados: '갸라도스', magikarp: '잉어킹',
+    raichu: '라이츄', wigglytuff: '푸크린', vulpix: '식스테일',
+    butterfree: '버터플', caterpie: '캐터피', gastly: '고오스',
+    vaporeon: '샤미드', jolteon: '쥬피썬더', flareon: '부스터',
+    espeon: '에브이', umbreon: '블래키', leafeon: '리피아',
+    glaceon: '글레이시아', lapras: '라프라스', dragonite: '망나뇽',
+    celebi: '세레비', pachirisu: '파치리스', mimikyu: '미미큐',
+    greninja: '개굴닌자', miraidon: '미라이돈', koraidon: '코라이돈',
+    clefairy: '픽시', machamp: '괴력몬', rattata: '꼬렛',
+    magnemite: '코일', aerodactyl: '프테라', geodude: '딱구리'
   };
 
   var DEFAULT_ROUTINES = [
@@ -1404,7 +1422,11 @@ h1,h2,h3,p{margin:0;}
     ghost:    { name: '고스트', c1: '#d3c3f0', c2: '#7358c0', ink: '#241456' },
     fighting: { name: '격투', c1: '#f7bda6', c2: '#b8402a', ink: '#4d0d05' },
     fairy:    { name: '페어리', c1: '#ffd2e6', c2: '#e878ab', ink: '#5c1539' },
-    dragon:   { name: '드래곤', c1: '#c6d8ff', c2: '#5568c4', ink: '#121f52' }
+    dragon:   { name: '드래곤', c1: '#c6d8ff', c2: '#5568c4', ink: '#121f52' },
+    bug:      { name: '벌레',   c1: '#e6f0b0', c2: '#8fa83c', ink: '#2b3a05' },
+    ice:      { name: '얼음',   c1: '#d6f4ff', c2: '#5eb8d8', ink: '#0a3a4f' },
+    rock:     { name: '바위',   c1: '#e8dcc0', c2: '#a08a5e', ink: '#3a2f18' },
+    dark:     { name: '악',     c1: '#d8d2e4', c2: '#4a4260', ink: '#1a1626' }
   };
 
   /* No.001 ~ No.028 — 아이가 좋아할 만한 포켓몬 */
@@ -1439,6 +1461,510 @@ h1,h2,h3,p{margin:0;}
     { key: 'mewtwo',    name: '뮤츠',    type: 'psychic',  rarity: 3, msg: '아주 강하지만, 너에게는 다정한 친구.' }
   ];
   DEX.forEach(function (c, i) { c.no = i + 1; });
+
+  /* ===== No.029 ~ No.060 — 60종 확장 (2026-12) ===== */
+  DEX.push(
+    { key: 'charizard',  name: '리자몽',   type: 'fire',     rarity: 3, msg: '큰 날개를 활짝! 오늘도 힘차게 날아올라 볼까?' },
+    { key: 'blastoise',  name: '거북왕',   type: 'water',    rarity: 3, msg: '든든한 등껍질처럼, 천천히 씩씩하게!' },
+    { key: 'venusaur',   name: '이상해꽃', type: 'grass',    rarity: 3, msg: '꽃이 활짝 피었어. 네 웃음도 활짝!' },
+    { key: 'gyarados',   name: '갸라도스', type: 'water',    rarity: 3, msg: '커다란 바다도 무섭지 않아, 용감한 친구야.' },
+    { key: 'magikarp',   name: '잉어킹',   type: 'water',    rarity: 1, msg: '지금은 작아도, 언젠가 멋지게 변신할 거야!' },
+    { key: 'raichu',     name: '라이츄',   type: 'electric', rarity: 2, msg: '번개처럼 반짝! 오늘도 기운차게!' },
+    { key: 'wigglytuff', name: '푸크린',   type: 'fairy',    rarity: 2, msg: '폭신폭신 안아 줄게. 마음이 몽글몽글!' },
+    { key: 'vulpix',     name: '식스테일', type: 'fire',     rarity: 2, msg: '꼬리가 여섯 개나 흔들흔들, 신나 보여!' },
+    { key: 'butterfree', name: '버터플',   type: 'bug',      rarity: 2, msg: '하늘하늘 날아서 네 꿈에 놀러 갈게.' },
+    { key: 'caterpie',   name: '캐터피',   type: 'bug',      rarity: 1, msg: '느려도 괜찮아. 한 걸음씩 자라고 있어!' },
+    { key: 'gastly',     name: '고오스',   type: 'ghost',    rarity: 1, msg: '까꿍! 웃으면 무서운 것도 사라져.' },
+    { key: 'vaporeon',   name: '샤미드',   type: 'water',    rarity: 2, msg: '물처럼 유연하게, 어떤 일도 척척!' },
+    { key: 'jolteon',    name: '쥬피썬더', type: 'electric', rarity: 2, msg: '찌릿찌릿! 오늘의 용기는 번개보다 세!' },
+    { key: 'flareon',    name: '부스터',   type: 'fire',     rarity: 2, msg: '따뜻한 불꽃처럼 마음을 녹여 줄게.' },
+    { key: 'espeon',     name: '에브이',   type: 'psychic',  rarity: 2, msg: '반짝이는 보석처럼 너는 특별해.' },
+    { key: 'umbreon',    name: '블래키',   type: 'dark',     rarity: 2, msg: '달빛 아래 조용히 너를 지켜 줄게.' },
+    { key: 'leafeon',    name: '리피아',   type: 'grass',    rarity: 2, msg: '새싹처럼 쑥쑥 자라는 너를 응원해!' },
+    { key: 'glaceon',    name: '글레이시아', type: 'ice',    rarity: 2, msg: '차가운 얼음도 네 미소엔 사르르 녹아.' },
+    { key: 'lapras',     name: '라프라스', type: 'water',    rarity: 3, msg: '바다 위를 함께 천천히 여행하자.' },
+    { key: 'dragonite',  name: '망나뇽',   type: 'dragon',   rarity: 3, msg: '구름 위를 날아서 네 소원을 들어줄게.' },
+    { key: 'celebi',     name: '세레비',   type: 'psychic',  rarity: 3, msg: '시간 여행을 다녀왔어. 너를 만나러 왔어!' },
+    { key: 'pachirisu',  name: '파치리스', type: 'electric', rarity: 2, msg: '복슬복슬 꼬리로 하이파이브!' },
+    { key: 'mimikyu',    name: '미미큐',   type: 'ghost',    rarity: 3, msg: '모습은 가려도 마음은 다정한 친구야.' },
+    { key: 'greninja',   name: '개굴닌자', type: 'water',    rarity: 3, msg: '재빠르게 나타나 너를 응원할게!' },
+    { key: 'miraidon',   name: '미라이돈', type: 'electric', rarity: 3, msg: '번쩍번쩍 전기로 힘을 보태 줄게!' },
+    { key: 'koraidon',   name: '코라이돈', type: 'fighting', rarity: 3, msg: '씩씩한 발걸음으로 앞으로! 같이 가자!' },
+    { key: 'clefairy',   name: '픽시',     type: 'fairy',    rarity: 2, msg: '별빛을 모아 네 꿈을 반짝이게 해 줄게.' },
+    { key: 'machamp',    name: '괴력몬',   type: 'fighting', rarity: 2, msg: '네 힘은 대단해! 스스로 해내는 넌 최고야.' },
+    { key: 'rattata',    name: '꼬렛',     type: 'normal',   rarity: 1, msg: '앞니로 깡총! 가볍게 뛰어 보자.' },
+    { key: 'magnemite',  name: '코일',     type: 'electric', rarity: 1, msg: '자석처럼 좋아하는 걸 쫓아가도 좋아!' },
+    { key: 'aerodactyl', name: '프테라',   type: 'rock',     rarity: 2, msg: '하늘을 가르는 옛날 친구, 너도 멋져!' },
+    { key: 'geodude',    name: '딱구리',   type: 'rock',     rarity: 1, msg: '단단한 바위처럼 흔들리지 마! 파이팅!' }
+  );
+  DEX.forEach(function (c, i) { c.no = i + 1; });
+
+  /* 새로 그린 포켓몬 (60종 확장분) */
+  Object.assign(POKE_SVG, {
+    charizard: svgWrap(
+      '<path d="M26 66 q-12 -12 -22 -18 q0 18 6 30 q10 8 22 -2 z" fill="#63b9da" stroke="#3a8bab" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M74 66 q12 -12 22 -18 q0 18 -6 30 q-10 8 -22 -2 z" fill="#63b9da" stroke="#3a8bab" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M86 88 q12 -3 10 -18 q-2 -9 -8 -6 q4 6 -3 9 q-7 2 -11 -6 q-4 9 3 15 q4 4 9 6 z" fill="#ff8a2b" stroke="#d9681b" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<path d="M87 84 q7 -3 6 -11 q-3 4 -6 0 q-3 -1 -6 3 q1 6 6 8 z" fill="#ffd23f"/>' +
+      '<path d="M38 34 l-7 -15 14 8 z" fill="#f79a5b" stroke="#c0692e" stroke-width="2.1" stroke-linejoin="round"/>' +
+      '<path d="M62 34 l7 -15 -14 8 z" fill="#f79a5b" stroke="#c0692e" stroke-width="2.1" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="58" r="28" fill="#f79a5b" stroke="#c0692e" stroke-width="2.6"/>' +
+      '<ellipse cx="50" cy="72" rx="13" ry="9" fill="#ffe2bf"/>' +
+      '<ellipse cx="39" cy="54" rx="4.8" ry="6" fill="#2f2a2a"/>' +
+      '<ellipse cx="61" cy="54" rx="4.8" ry="6" fill="#2f2a2a"/>' +
+      '<circle cx="40.4" cy="51.6" r="1.7" fill="#fff"/>' +
+      '<circle cx="62.4" cy="51.6" r="1.7" fill="#fff"/>' +
+      '<circle cx="45" cy="64" r="1.5" fill="#b0551f"/>' +
+      '<circle cx="55" cy="64" r="1.5" fill="#b0551f"/>' +
+      '<path d="M41 70 q9 6 18 0" fill="none" stroke="#a9551f" stroke-width="2.5" stroke-linecap="round"/>'
+    ),
+    blastoise: svgWrap(
+      '<rect x="10" y="50" width="20" height="10" rx="5" fill="#cfdae2" stroke="#7f8c98" stroke-width="2" transform="rotate(-32 20 55)"/>' +
+      '<circle cx="10" cy="47" r="4.4" fill="#8b98a4" stroke="#5f6c78" stroke-width="1.6"/>' +
+      '<rect x="70" y="50" width="20" height="10" rx="5" fill="#cfdae2" stroke="#7f8c98" stroke-width="2" transform="rotate(32 80 55)"/>' +
+      '<circle cx="90" cy="47" r="4.4" fill="#8b98a4" stroke="#5f6c78" stroke-width="1.6"/>' +
+      '<ellipse cx="50" cy="70" rx="30" ry="21" fill="#b07a45" stroke="#7d522a" stroke-width="2.6"/>' +
+      '<ellipse cx="50" cy="70" rx="23" ry="15" fill="none" stroke="#8e6034" stroke-width="1.8" opacity=".7"/>' +
+      '<path d="M50 46 v42 M30 60 h40" stroke="#8e6034" stroke-width="1.7" opacity=".45"/>' +
+      '<path d="M40 56 q10 4 20 0 v-14 q-10 4 -20 0 z" fill="#7cc6e8" stroke="#3f93bd" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="34" r="18" fill="#7cc6e8" stroke="#3f93bd" stroke-width="2.6"/>' +
+      '<ellipse cx="43" cy="32" rx="4.2" ry="5" fill="#2f3a44"/>' +
+      '<ellipse cx="57" cy="32" rx="4.2" ry="5" fill="#2f3a44"/>' +
+      '<circle cx="44.3" cy="30.2" r="1.5" fill="#fff"/>' +
+      '<circle cx="58.3" cy="30.2" r="1.5" fill="#fff"/>' +
+      '<path d="M42 42 q8 6 16 0" fill="none" stroke="#2f6f92" stroke-width="2.3" stroke-linecap="round"/>'
+    ),
+    venusaur: svgWrap(
+      '<path d="M28 44 q-12 -10 -16 -20 q14 0 20 10 z" fill="#86c2a8" stroke="#4f8f6a" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M72 44 q12 -10 16 -20 q-14 0 -20 10 z" fill="#86c2a8" stroke="#4f8f6a" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<ellipse cx="50" cy="15" rx="9.5" ry="12" fill="#f58fbb" stroke="#cf5f92" stroke-width="2"/>' +
+      '<ellipse cx="50" cy="15" rx="9.5" ry="12" fill="#f58fbb" stroke="#cf5f92" stroke-width="2" transform="rotate(60 50 30)"/>' +
+      '<ellipse cx="50" cy="15" rx="9.5" ry="12" fill="#f58fbb" stroke="#cf5f92" stroke-width="2" transform="rotate(120 50 30)"/>' +
+      '<ellipse cx="50" cy="15" rx="9.5" ry="12" fill="#f58fbb" stroke="#cf5f92" stroke-width="2" transform="rotate(180 50 30)"/>' +
+      '<ellipse cx="50" cy="15" rx="9.5" ry="12" fill="#f58fbb" stroke="#cf5f92" stroke-width="2" transform="rotate(240 50 30)"/>' +
+      '<ellipse cx="50" cy="15" rx="9.5" ry="12" fill="#f58fbb" stroke="#cf5f92" stroke-width="2" transform="rotate(300 50 30)"/>' +
+      '<circle cx="50" cy="30" r="9" fill="#ffd23f" stroke="#d9a500" stroke-width="2"/>' +
+      '<ellipse cx="50" cy="70" rx="29" ry="24" fill="#86c2a8" stroke="#4f8f6a" stroke-width="2.6"/>' +
+      '<ellipse cx="30" cy="58" rx="4" ry="3" fill="#6aa98c" opacity=".8"/>' +
+      '<ellipse cx="70" cy="58" rx="4" ry="3" fill="#6aa98c" opacity=".8"/>' +
+      '<ellipse cx="50" cy="48" rx="4" ry="3" fill="#6aa98c" opacity=".8"/>' +
+      '<ellipse cx="40" cy="64" rx="4.4" ry="5.4" fill="#c0392b"/>' +
+      '<ellipse cx="60" cy="64" rx="4.4" ry="5.4" fill="#c0392b"/>' +
+      '<circle cx="41.4" cy="62" r="1.5" fill="#fff"/>' +
+      '<circle cx="61.4" cy="62" r="1.5" fill="#fff"/>' +
+      '<path d="M42 76 q8 6 16 0" fill="none" stroke="#3f7a55" stroke-width="2.4" stroke-linecap="round"/>'
+    ),
+    gyarados: svgWrap(
+      '<path d="M20 88 q-8 -16 10 -22 q22 -8 22 -24 q0 -10 10 -14" fill="none" stroke="#4a90c8" stroke-width="16" stroke-linecap="round"/>' +
+      '<path d="M20 88 q-8 -16 10 -22 q22 -8 22 -24 q0 -10 10 -14" fill="none" stroke="#cfe6f5" stroke-width="6" stroke-linecap="round" opacity=".75"/>' +
+      '<path d="M58 12 q4 -10 16 -11 q-1 10 -11 13 z" fill="#ffd23f" stroke="#d9a500" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<circle cx="58" cy="30" r="18" fill="#4a90c8" stroke="#2b6f9c" stroke-width="2.6"/>' +
+      '<path d="M40 26 q18 -6 32 2 q-4 16 -18 16 q-12 0 -14 -18 z" fill="#7d2b3a" stroke="#2b6f9c" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M46 26 l3 7 l3 -7 z" fill="#fff"/>' +
+      '<path d="M58 27 l3 7 l3 -7 z" fill="#fff"/>' +
+      '<ellipse cx="66" cy="20" rx="4" ry="4.6" fill="#e8412f"/>' +
+      '<circle cx="67.4" cy="18.4" r="1.3" fill="#fff"/>' +
+      '<path d="M38 20 q-8 -4 -12 0" fill="none" stroke="#2b6f9c" stroke-width="2.2" stroke-linecap="round"/>'
+    ),
+    magikarp: svgWrap(
+      '<path d="M74 64 l20 -15 v30 z" fill="#ffe7a8" stroke="#d9a500" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M20 62 q0 -22 30 -22 q30 0 30 22 q0 21 -30 21 q-30 0 -30 -21 z" fill="#f08a3e" stroke="#c76a22" stroke-width="2.6"/>' +
+      '<path d="M24 46 q8 -10 10 4 q-6 6 -10 -4 z" fill="#ffe7a8" stroke="#d9a500" stroke-width="1.8"/>' +
+      '<path d="M76 46 q-8 -10 -10 4 q6 6 10 -4 z" fill="#ffe7a8" stroke="#d9a500" stroke-width="1.8"/>' +
+      '<circle cx="38" cy="56" r="5.6" fill="#fff" stroke="#c76a22" stroke-width="1.4"/>' +
+      '<circle cx="38.5" cy="56" r="2.6" fill="#3b3226"/>' +
+      '<circle cx="62" cy="56" r="5.6" fill="#fff" stroke="#c76a22" stroke-width="1.4"/>' +
+      '<circle cx="61.5" cy="56" r="2.6" fill="#3b3226"/>' +
+      '<path d="M36 70 q14 -7 28 0 q-4 11 -14 11 q-10 0 -14 -11 z" fill="#ffe7a8" stroke="#c76a22" stroke-width="2"/>' +
+      '<path d="M36 74 q14 4 28 0" fill="none" stroke="#c76a22" stroke-width="1.6"/>'
+    ),
+    raichu: svgWrap(
+      '<path d="M40 46 q-12 -24 -4 -32 q12 6 14 28 z" fill="#f7b64b" stroke="#c78a1e" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M40 20 q0 -8 4 -10 q4 5 1 13 z" fill="#4a3b2a"/>' +
+      '<path d="M60 46 q12 -24 4 -32 q-12 6 -14 28 z" fill="#f7b64b" stroke="#c78a1e" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M60 20 q0 -8 -4 -10 q-4 5 -1 13 z" fill="#4a3b2a"/>' +
+      '<path d="M82 72 l12 -7 l-5 12 l9 3 l-18 13 l5 -13 l-8 -3 z" fill="#ffdf5e" stroke="#c78a1e" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="60" r="28" fill="#f7b64b" stroke="#c78a1e" stroke-width="2.6"/>' +
+      '<circle cx="26" cy="68" r="7" fill="#ffe066" stroke="#e0b422" stroke-width="1.6"/>' +
+      '<circle cx="74" cy="68" r="7" fill="#ffe066" stroke="#e0b422" stroke-width="1.6"/>' +
+      '<ellipse cx="39" cy="55" rx="4.4" ry="5.6" fill="#3b3226"/>' +
+      '<ellipse cx="61" cy="55" rx="4.4" ry="5.6" fill="#3b3226"/>' +
+      '<circle cx="40.4" cy="52.6" r="1.6" fill="#fff"/>' +
+      '<circle cx="62.4" cy="52.6" r="1.6" fill="#fff"/>' +
+      '<path d="M43 66 q3.5 4 7 0 q3.5 4 7 0" fill="none" stroke="#3b3226" stroke-width="2.4" stroke-linecap="round"/>'
+    ),
+    wigglytuff: svgWrap(
+      '<path d="M36 40 q-10 -26 -2 -32 q14 4 16 26 z" fill="#ffc9dd" stroke="#e07ea4" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M64 40 q10 -26 2 -32 q-14 4 -16 26 z" fill="#ffc9dd" stroke="#e07ea4" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="60" r="30" fill="#ffc9dd" stroke="#e07ea4" stroke-width="2.6"/>' +
+      '<path d="M42 26 q8 -12 16 0 q-8 -3 -16 0 z" fill="#f7a3c8"/>' +
+      '<ellipse cx="38.5" cy="57" rx="6" ry="7.6" fill="#6fc4d8"/>' +
+      '<ellipse cx="61.5" cy="57" rx="6" ry="7.6" fill="#6fc4d8"/>' +
+      '<circle cx="38.5" cy="57.6" r="3.2" fill="#1e2a44"/>' +
+      '<circle cx="61.5" cy="57.6" r="3.2" fill="#1e2a44"/>' +
+      '<circle cx="40" cy="55.4" r="1.5" fill="#fff"/>' +
+      '<circle cx="63" cy="55.4" r="1.5" fill="#fff"/>' +
+      '<ellipse cx="50" cy="70" rx="4.4" ry="3.4" fill="#c5567f"/>' +
+      '<ellipse cx="26" cy="70" rx="5.6" ry="3.2" fill="#ff8fb7" opacity=".75"/>' +
+      '<ellipse cx="74" cy="70" rx="5.6" ry="3.2" fill="#ff8fb7" opacity=".75"/>'
+    ),
+    vulpix: svgWrap(
+      '<path d="M72 74 q14 10 19 -2 q3 -8 -5 -9 q-6 -1 -5 5" fill="none" stroke="#d97b3c" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M72 74 q14 10 19 -2 q3 -8 -5 -9" fill="none" stroke="#f0b07a" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M32 46 l4 -20 12 12 z" fill="#d97b3c" stroke="#a8551f" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M68 46 l-4 -20 -12 12 z" fill="#d97b3c" stroke="#a8551f" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="60" r="27" fill="#e08a4a" stroke="#a8551f" stroke-width="2.6"/>' +
+      '<path d="M36 44 q8 -14 14 -2 q6 -12 14 2 q-14 6 -28 0 z" fill="#c9622a"/>' +
+      '<ellipse cx="50" cy="74" rx="14" ry="10" fill="#ffe2bf"/>' +
+      '<ellipse cx="39" cy="58" rx="4.6" ry="5.6" fill="#5a3018"/>' +
+      '<ellipse cx="61" cy="58" rx="4.6" ry="5.6" fill="#5a3018"/>' +
+      '<circle cx="40.3" cy="55.8" r="1.6" fill="#fff"/>' +
+      '<circle cx="62.3" cy="55.8" r="1.6" fill="#fff"/>' +
+      '<path d="M50 64 l-3 3 h6 z" fill="#5a3018"/>' +
+      '<path d="M50 67 q-5 5 -9 1 M50 67 q5 5 9 1" fill="none" stroke="#5a3018" stroke-width="2.2" stroke-linecap="round"/>'
+    ),
+    butterfree: svgWrap(
+      '<ellipse cx="24" cy="42" rx="20" ry="25" transform="rotate(-18 24 42)" fill="#f6f7ff" stroke="#6b6b8a" stroke-width="2.4"/>' +
+      '<ellipse cx="76" cy="42" rx="20" ry="25" transform="rotate(18 76 42)" fill="#f6f7ff" stroke="#6b6b8a" stroke-width="2.4"/>' +
+      '<circle cx="20" cy="34" r="6" fill="#3a3a4c" opacity=".55"/>' +
+      '<circle cx="80" cy="34" r="6" fill="#3a3a4c" opacity=".55"/>' +
+      '<ellipse cx="50" cy="66" rx="11" ry="24" fill="#9a86cf" stroke="#5f4f96" stroke-width="2.4"/>' +
+      '<circle cx="50" cy="38" r="14" fill="#9a86cf" stroke="#5f4f96" stroke-width="2.4"/>' +
+      '<circle cx="44" cy="36" r="5.4" fill="#e8412f"/>' +
+      '<circle cx="56" cy="36" r="5.4" fill="#e8412f"/>' +
+      '<circle cx="45.4" cy="34.4" r="1.6" fill="#fff"/>' +
+      '<circle cx="57.4" cy="34.4" r="1.6" fill="#fff"/>' +
+      '<path d="M38 26 q-6 -12 -12 -14 M62 26 q6 -12 12 -14" fill="none" stroke="#5f4f96" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="26" cy="12" r="2.4" fill="#5f4f96"/>' +
+      '<circle cx="74" cy="12" r="2.4" fill="#5f4f96"/>'
+    ),
+    caterpie: svgWrap(
+      '<path d="M50 24 q2 -14 12 -16" fill="none" stroke="#e8412f" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="62" cy="8" r="3.4" fill="#ffd23f" stroke="#c9a000" stroke-width="1.4"/>' +
+      '<circle cx="50" cy="82" r="14" fill="#8fd06a" stroke="#5f9e3f" stroke-width="2.4"/>' +
+      '<circle cx="50" cy="68" r="13" fill="#98d873" stroke="#5f9e3f" stroke-width="2.4"/>' +
+      '<circle cx="50" cy="54" r="12.5" fill="#a2e07c" stroke="#5f9e3f" stroke-width="2.4"/>' +
+      '<circle cx="50" cy="38" r="15" fill="#8fd06a" stroke="#5f9e3f" stroke-width="2.6"/>' +
+      '<ellipse cx="57" cy="36" rx="6" ry="7" fill="#ffe066" stroke="#c9a000" stroke-width="1.6"/>' +
+      '<circle cx="58" cy="36" r="2.8" fill="#3b3226"/>' +
+      '<path d="M41 44 q6 5 12 0" fill="none" stroke="#4f8a34" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M36 78 h-6 M36 72 h-6 M64 78 h6 M64 84 h6" stroke="#5f9e3f" stroke-width="2.2" stroke-linecap="round"/>'
+    ),
+    gastly: svgWrap(
+      '<path d="M24 34 q-10 -6 -4 -14 q-12 -2 -8 -12 q10 -4 14 4 q4 -10 14 -10 q10 0 14 10 q4 -8 14 -4 q4 10 -8 12 q6 8 -4 14 z" fill="#7a5fae" opacity=".5"/>' +
+      '<circle cx="50" cy="58" r="27" fill="#4a3b63" stroke="#2a2038" stroke-width="2.6"/>' +
+      '<ellipse cx="39" cy="52" rx="7" ry="8" fill="#fff"/>' +
+      '<ellipse cx="61" cy="52" rx="7" ry="8" fill="#fff"/>' +
+      '<circle cx="40" cy="53" r="3.6" fill="#211a2e"/>' +
+      '<circle cx="62" cy="53" r="3.6" fill="#211a2e"/>' +
+      '<path d="M28 66 q22 16 44 0 q-5 16 -22 16 q-17 0 -22 -16 z" fill="#fff" stroke="#2a2038" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M36 68 q14 8 28 0" fill="none" stroke="#c9c3d6" stroke-width="1.6"/>' +
+      '<path d="M22 78 q-6 8 0 12 M78 78 q6 8 0 12" fill="none" stroke="#7a5fae" stroke-width="3" stroke-linecap="round" opacity=".6"/>'
+    ),
+    vaporeon: svgWrap(
+      '<path d="M32 48 q-4 -20 -14 -24 q0 14 6 24 z" fill="#bfe8f7" stroke="#4a9ec4" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M68 48 q4 -20 14 -24 q0 14 -6 24 z" fill="#bfe8f7" stroke="#4a9ec4" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M74 70 q16 10 12 -8" fill="none" stroke="#8fd6f0" stroke-width="8" stroke-linecap="round"/>' +
+      '<circle cx="50" cy="60" r="28" fill="#8fd6f0" stroke="#3f93bd" stroke-width="2.6"/>' +
+      '<path d="M30 44 q10 -8 20 -4 q10 -4 20 4 q-4 8 -20 8 q-16 0 -20 -8 z" fill="#f4fbff" stroke="#bfe8f7" stroke-width="1.6"/>' +
+      '<ellipse cx="39" cy="54" rx="4.8" ry="6.2" fill="#1f3b55"/>' +
+      '<ellipse cx="61" cy="54" rx="4.8" ry="6.2" fill="#1f3b55"/>' +
+      '<circle cx="40.4" cy="51.6" r="1.7" fill="#fff"/>' +
+      '<circle cx="62.4" cy="51.6" r="1.7" fill="#fff"/>' +
+      '<path d="M50 66 l-3.5 3.5 h7 z" fill="#3f93bd"/>' +
+      '<path d="M50 69 q-5 5 -9 1 M50 69 q5 5 9 1" fill="none" stroke="#3f93bd" stroke-width="2.1" stroke-linecap="round"/>'
+    ),
+    jolteon: svgWrap(
+      '<path d="M42 30 l-8 -20 l14 8 z" fill="#f7d34b" stroke="#c9a422" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M40 16 l-3 -7 l7 4 z" fill="#4a3b2a"/>' +
+      '<path d="M58 30 l8 -20 l-14 8 z" fill="#f7d34b" stroke="#c9a422" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M60 16 l3 -7 l-7 4 z" fill="#4a3b2a"/>' +
+      '<path d="M50 26 l8 8 l11 -4 l1 11 l11 3 l-5 10 l7 9 l-10 5 l0 11 l-11 -2 l-6 10 l-9 -7 l-9 7 l-6 -10 l-11 2 l0 -11 l-10 -5 l7 -9 l-5 -10 l11 -3 l1 -11 l11 4 z" fill="#f7d34b" stroke="#c9a422" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<ellipse cx="39" cy="56" rx="4.4" ry="5.6" fill="#3b3226"/>' +
+      '<ellipse cx="61" cy="56" rx="4.4" ry="5.6" fill="#3b3226"/>' +
+      '<circle cx="40.4" cy="53.6" r="1.6" fill="#fff"/>' +
+      '<circle cx="62.4" cy="53.6" r="1.6" fill="#fff"/>' +
+      '<path d="M43 68 q3.5 4 7 0 q3.5 4 7 0" fill="none" stroke="#3b3226" stroke-width="2.4" stroke-linecap="round"/>'
+    ),
+    flareon: svgWrap(
+      '<circle cx="26" cy="46" r="12" fill="#f7a76a" stroke="#c76a22" stroke-width="2"/>' +
+      '<circle cx="74" cy="46" r="12" fill="#f7a76a" stroke="#c76a22" stroke-width="2"/>' +
+      '<path d="M36 44 l-6 -22 l14 10 z" fill="#f08a3e" stroke="#c76a22" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M64 44 l6 -22 l-14 10 z" fill="#f08a3e" stroke="#c76a22" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="58" r="27" fill="#f08a3e" stroke="#c76a22" stroke-width="2.6"/>' +
+      '<path d="M23 70 q5 11 13 5 q4 11 14 9 q10 2 14 -9 q8 6 13 -5 q-3 18 -27 18 q-24 0 -27 -18 z" fill="#ffe8c8" stroke="#e7c9a0" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<ellipse cx="39" cy="54" rx="4.8" ry="6" fill="#4a2f18"/>' +
+      '<ellipse cx="61" cy="54" rx="4.8" ry="6" fill="#4a2f18"/>' +
+      '<circle cx="40.4" cy="51.6" r="1.7" fill="#fff"/>' +
+      '<circle cx="62.4" cy="51.6" r="1.7" fill="#fff"/>' +
+      '<path d="M50 62 l-3 3 h6 z" fill="#7a4a24"/>' +
+      '<path d="M50 65 q-5 5 -9 1 M50 65 q5 5 9 1" fill="none" stroke="#7a4a24" stroke-width="2.1" stroke-linecap="round"/>'
+    ),
+    espeon: svgWrap(
+      '<path d="M38 44 q-8 -22 2 -30 q8 6 6 26 z" fill="#c9a8e0" stroke="#8f6ab5" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M40 20 q4 -6 8 -4 q-2 6 -6 8 z" fill="#a984c9"/>' +
+      '<path d="M62 44 q8 -22 -2 -30 q-8 6 -6 26 z" fill="#c9a8e0" stroke="#8f6ab5" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M60 20 q-4 -6 -8 -4 q2 6 6 8 z" fill="#a984c9"/>' +
+      '<ellipse cx="50" cy="64" rx="25" ry="27" fill="#d9bff0" stroke="#8f6ab5" stroke-width="2.6"/>' +
+      '<path d="M50 32 l7 10 -7 10 -7 -10 z" fill="#e8412f" stroke="#a82a1e" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<ellipse cx="39" cy="60" rx="5" ry="6.2" fill="#4a2f6b"/>' +
+      '<ellipse cx="61" cy="60" rx="5" ry="6.2" fill="#4a2f6b"/>' +
+      '<circle cx="40.4" cy="57.6" r="1.7" fill="#fff"/>' +
+      '<circle cx="62.4" cy="57.6" r="1.7" fill="#fff"/>' +
+      '<path d="M50 74 q-4 4 -8 1 M50 74 q4 4 8 1" fill="none" stroke="#8f6ab5" stroke-width="2.2" stroke-linecap="round"/>'
+    ),
+    umbreon: svgWrap(
+      '<path d="M36 44 q-10 -22 -2 -30 q10 4 12 26 z" fill="#3b3746" stroke="#1f1c27" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M37 26 h10" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M64 44 q10 -22 2 -30 q-10 4 -12 26 z" fill="#3b3746" stroke="#1f1c27" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M63 26 h-10" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<ellipse cx="50" cy="62" rx="26" ry="27" fill="#3b3746" stroke="#1f1c27" stroke-width="2.6"/>' +
+      '<ellipse cx="30" cy="76" rx="6" ry="4" fill="none" stroke="#ffd23f" stroke-width="2.4"/>' +
+      '<ellipse cx="70" cy="76" rx="6" ry="4" fill="none" stroke="#ffd23f" stroke-width="2.4"/>' +
+      '<ellipse cx="39" cy="58" rx="5" ry="6.2" fill="#e8412f"/>' +
+      '<ellipse cx="61" cy="58" rx="5" ry="6.2" fill="#e8412f"/>' +
+      '<circle cx="40.4" cy="55.6" r="1.7" fill="#fff"/>' +
+      '<circle cx="62.4" cy="55.6" r="1.7" fill="#fff"/>' +
+      '<path d="M50 70 q-4 4 -8 1 M50 70 q4 4 8 1" fill="none" stroke="#8f8a9c" stroke-width="2.2" stroke-linecap="round"/>'
+    ),
+    leafeon: svgWrap(
+      '<path d="M36 44 q-14 -18 -6 -28 q14 2 16 24 z" fill="#a8d47f" stroke="#5f8a44" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M37 26 q-2 -8 3 -10" fill="none" stroke="#5f8a44" stroke-width="1.4"/>' +
+      '<path d="M64 44 q14 -18 6 -28 q-14 2 -16 24 z" fill="#a8d47f" stroke="#5f8a44" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M74 72 q18 -2 14 -16 q-10 4 -16 12 z" fill="#a8d47f" stroke="#5f8a44" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<ellipse cx="50" cy="62" rx="26" ry="26" fill="#eae7b5" stroke="#c9c48a" stroke-width="2.6"/>' +
+      '<path d="M50 32 q6 8 0 16 q-6 -8 0 -16 z" fill="#a8d47f"/>' +
+      '<ellipse cx="39" cy="58" rx="4.8" ry="6" fill="#5a4a2a"/>' +
+      '<ellipse cx="61" cy="58" rx="4.8" ry="6" fill="#5a4a2a"/>' +
+      '<circle cx="40.4" cy="55.6" r="1.7" fill="#fff"/>' +
+      '<circle cx="62.4" cy="55.6" r="1.7" fill="#fff"/>' +
+      '<path d="M50 68 l-3 3 h6 z" fill="#7a6a44"/>' +
+      '<path d="M50 71 q-5 5 -9 1 M50 71 q5 5 9 1" fill="none" stroke="#8a7a52" stroke-width="2.1" stroke-linecap="round"/>'
+    ),
+    glaceon: svgWrap(
+      '<path d="M36 42 q-12 -16 -4 -26 q12 4 14 22 z" fill="#bfe4f2" stroke="#5eb8d8" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M64 42 q12 -16 4 -26 q-12 4 -14 22 z" fill="#bfe4f2" stroke="#5eb8d8" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="62" r="27" fill="#d9f1fa" stroke="#5eb8d8" stroke-width="2.6"/>' +
+      '<path d="M50 18 l5 9 -5 9 -5 -9 z" fill="#7fd0ec" stroke="#3f9cbd" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<path d="M38 24 l4 7 -4 7 -4 -7 z" fill="#a8e2f5" stroke="#3f9cbd" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<path d="M62 24 l4 7 -4 7 -4 -7 z" fill="#a8e2f5" stroke="#3f9cbd" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<ellipse cx="39" cy="58" rx="4.8" ry="6" fill="#1f4f6b"/>' +
+      '<ellipse cx="61" cy="58" rx="4.8" ry="6" fill="#1f4f6b"/>' +
+      '<circle cx="40.4" cy="55.6" r="1.7" fill="#fff"/>' +
+      '<circle cx="62.4" cy="55.6" r="1.7" fill="#fff"/>' +
+      '<path d="M50 68 l-3 3 h6 z" fill="#5eb8d8"/>' +
+      '<path d="M50 71 q-5 5 -9 1 M50 71 q5 5 9 1" fill="none" stroke="#5eb8d8" stroke-width="2.1" stroke-linecap="round"/>'
+    ),
+    lapras: svgWrap(
+      '<path d="M26 78 q-12 2 -18 -4 q6 -8 16 -6 z" fill="#9fd8ec" stroke="#3f93bd" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M74 78 q12 2 18 -4 q-6 -8 -16 -6 z" fill="#9fd8ec" stroke="#3f93bd" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<ellipse cx="52" cy="72" rx="27" ry="17" fill="#9fd8ec" stroke="#3f93bd" stroke-width="2.6"/>' +
+      '<ellipse cx="56" cy="70" rx="19" ry="14" fill="#c9c2b8" stroke="#8f8a7c" stroke-width="2.2"/>' +
+      '<path d="M40 74 q4 -8 10 -4 q4 -7 10 -2" fill="none" stroke="#a89f92" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<path d="M42 60 q-4 -16 4 -26 q10 8 6 26 z" fill="#9fd8ec" stroke="#3f93bd" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<ellipse cx="40" cy="32" rx="15" ry="13" fill="#9fd8ec" stroke="#3f93bd" stroke-width="2.6"/>' +
+      '<path d="M40 14 l-5 9 h10 z" fill="#bfe8f7" stroke="#3f93bd" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<ellipse cx="35" cy="30" rx="3.4" ry="4.2" fill="#1f3b55"/>' +
+      '<ellipse cx="45" cy="30" rx="3.4" ry="4.2" fill="#1f3b55"/>' +
+      '<circle cx="33.6" cy="28" r="1.2" fill="#fff"/>' +
+      '<circle cx="43.6" cy="28" r="1.2" fill="#fff"/>' +
+      '<path d="M33 39 q6 4 12 0" fill="none" stroke="#2b6f92" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="30" cy="36" r="3" fill="#ff9d9d" opacity=".6"/>'
+    ),
+    dragonite: svgWrap(
+      '<path d="M28 46 q-16 -8 -18 -22 q16 2 22 14 z" fill="#8fd8c8" stroke="#4f9e8e" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M72 46 q16 -8 18 -22 q-16 2 -22 14 z" fill="#8fd8c8" stroke="#4f9e8e" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M40 28 q-4 -12 2 -14 q4 6 4 14 z" fill="#f0b45c"/>' +
+      '<path d="M60 28 q4 -12 -2 -14 q-4 6 -4 14 z" fill="#f0b45c"/>' +
+      '<circle cx="42" cy="11" r="3.4" fill="#f0b45c" stroke="#c98a3a" stroke-width="1.4"/>' +
+      '<circle cx="58" cy="11" r="3.4" fill="#f0b45c" stroke="#c98a3a" stroke-width="1.4"/>' +
+      '<circle cx="50" cy="62" r="29" fill="#f0b45c" stroke="#c98a3a" stroke-width="2.6"/>' +
+      '<ellipse cx="50" cy="76" rx="16" ry="11" fill="#ffe2bf"/>' +
+      '<ellipse cx="39" cy="56" rx="5" ry="6.4" fill="#3b3226"/>' +
+      '<ellipse cx="61" cy="56" rx="5" ry="6.4" fill="#3b3226"/>' +
+      '<circle cx="40.4" cy="53.4" r="1.7" fill="#fff"/>' +
+      '<circle cx="62.4" cy="53.4" r="1.7" fill="#fff"/>' +
+      '<path d="M42 68 q8 7 16 0" fill="none" stroke="#a86a2a" stroke-width="2.4" stroke-linecap="round"/>'
+    ),
+    celebi: svgWrap(
+      '<ellipse cx="26" cy="46" rx="14" ry="20" transform="rotate(-24 26 46)" fill="#f2fbf4" stroke="#8fbf9a" stroke-width="2"/>' +
+      '<ellipse cx="74" cy="46" rx="14" ry="20" transform="rotate(24 74 46)" fill="#f2fbf4" stroke="#8fbf9a" stroke-width="2"/>' +
+      '<path d="M50 20 q-3 -12 4 -14 q-1 10 -4 14 z" fill="#7fc861" stroke="#4d8a3a" stroke-width="1.6"/>' +
+      '<circle cx="54" cy="6" r="3" fill="#a8e07f" stroke="#4d8a3a" stroke-width="1.2"/>' +
+      '<circle cx="50" cy="58" r="26" fill="#a8e6a0" stroke="#4f9e6a" stroke-width="2.6"/>' +
+      '<ellipse cx="39" cy="54" rx="6" ry="7.4" fill="#3f6fd0"/>' +
+      '<ellipse cx="61" cy="54" rx="6" ry="7.4" fill="#3f6fd0"/>' +
+      '<circle cx="39" cy="55" r="3.2" fill="#16224a"/>' +
+      '<circle cx="61" cy="55" r="3.2" fill="#16224a"/>' +
+      '<circle cx="41" cy="52" r="1.6" fill="#fff"/>' +
+      '<circle cx="63" cy="52" r="1.6" fill="#fff"/>' +
+      '<path d="M45 68 q5 5 10 0" fill="none" stroke="#3f7a55" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="68" r="4" fill="#ff9d9d" opacity=".6"/>' +
+      '<circle cx="72" cy="68" r="4" fill="#ff9d9d" opacity=".6"/>'
+    ),
+    pachirisu: svgWrap(
+      '<path d="M74 70 q16 -6 18 -22 q-8 2 -11 -2 q-3 -10 -11 -8 q6 8 1 14 q-6 6 -3 14 q2 4 6 4 z" fill="#f4f8ff" stroke="#8fa8c8" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M79 58 q6 4 8 -2" fill="none" stroke="#4f9df7" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M40 42 q-8 -22 0 -28 q10 6 10 24 z" fill="#f4f8ff" stroke="#8fa8c8" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M42 20 q-1 -6 3 -8 q3 4 1 9 z" fill="#4f9df7"/>' +
+      '<path d="M60 42 q8 -22 0 -28 q-10 6 -10 24 z" fill="#f4f8ff" stroke="#8fa8c8" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M58 20 q1 -6 -3 -8 q-3 4 -1 9 z" fill="#4f9df7"/>' +
+      '<circle cx="50" cy="60" r="27" fill="#f8fbff" stroke="#8fa8c8" stroke-width="2.6"/>' +
+      '<path d="M46 34 h8" stroke="#4f9df7" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="66" r="6.4" fill="#ffe066" stroke="#e0b422" stroke-width="1.4"/>' +
+      '<circle cx="72" cy="66" r="6.4" fill="#ffe066" stroke="#e0b422" stroke-width="1.4"/>' +
+      '<ellipse cx="39" cy="56" rx="4.4" ry="5.6" fill="#2f3a44"/>' +
+      '<ellipse cx="61" cy="56" rx="4.4" ry="5.6" fill="#2f3a44"/>' +
+      '<circle cx="40.4" cy="53.6" r="1.6" fill="#fff"/>' +
+      '<circle cx="62.4" cy="53.6" r="1.6" fill="#fff"/>' +
+      '<path d="M46 66 q4 4 8 0" fill="none" stroke="#3b4a55" stroke-width="2.2" stroke-linecap="round"/>'
+    ),
+    mimikyu: svgWrap(
+      '<path d="M36 40 q-6 -22 -12 -24 q2 14 8 26 z" fill="#e8d9a8" stroke="#b3a074" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M64 40 q6 -22 12 -24 q-2 14 -8 26 z" fill="#e8d9a8" stroke="#b3a074" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M50 24 q-10 -8 -4 -12 q4 4 4 12 z" fill="#e8d9a8" stroke="#b3a074" stroke-width="1.8"/>' +
+      '<path d="M50 24 q10 -8 4 -12 q-4 4 -4 12 z" fill="#e8d9a8" stroke="#b3a074" stroke-width="1.8"/>' +
+      '<path d="M22 44 q0 -20 28 -20 q28 0 28 20 q0 26 -6 36 l-6 -6 l-6 6 l-6 -6 l-6 6 l-6 -6 l-6 6 l-6 -6 l-6 6 q-6 -10 -6 -36 z" fill="#e8d9a8" stroke="#b3a074" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<ellipse cx="39" cy="52" rx="5" ry="6" fill="#2a2634"/>' +
+      '<ellipse cx="61" cy="52" rx="5" ry="6" fill="#2a2634"/>' +
+      '<circle cx="40.4" cy="49.6" r="1.6" fill="#fff"/>' +
+      '<circle cx="62.4" cy="49.6" r="1.6" fill="#fff"/>' +
+      '<circle cx="28" cy="62" r="5" fill="#ff6b6b" opacity=".8"/>' +
+      '<circle cx="72" cy="62" r="5" fill="#ff6b6b" opacity=".8"/>' +
+      '<path d="M45 62 q5 4 10 0" fill="none" stroke="#7a6a44" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M74 78 q10 4 8 -6" fill="none" stroke="#a8905e" stroke-width="3" stroke-linecap="round"/>'
+    ),
+    greninja: svgWrap(
+      '<path d="M36 34 q-8 -16 -2 -22 q10 4 12 18 z" fill="#3f6bb5" stroke="#274a86" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M64 34 q8 -16 2 -22 q-10 4 -12 18 z" fill="#3f6bb5" stroke="#274a86" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="56" r="29" fill="#4f7fc4" stroke="#274a86" stroke-width="2.6"/>' +
+      '<path d="M50 30 q12 2 16 12 q-6 6 -16 6 q-10 0 -16 -6 q4 -10 16 -12 z" fill="#6fa8dc"/>' +
+      '<ellipse cx="39" cy="52" rx="6.4" ry="7.4" fill="#ffe066" stroke="#c9a000" stroke-width="1.4"/>' +
+      '<ellipse cx="61" cy="52" rx="6.4" ry="7.4" fill="#ffe066" stroke="#c9a000" stroke-width="1.4"/>' +
+      '<circle cx="39.6" cy="52" r="3.2" fill="#2a2634"/>' +
+      '<circle cx="60.4" cy="52" r="3.2" fill="#2a2634"/>' +
+      '<path d="M28 62 q22 -6 44 0 q-8 10 -22 10 q-14 0 -22 -10 z" fill="#ff9ab0" stroke="#d96a86" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M30 62 q-14 6 -12 20 q10 2 16 -8" fill="#ff9ab0" stroke="#d96a86" stroke-width="2" stroke-linejoin="round"/>'
+    ),
+    miraidon: svgWrap(
+      '<path d="M28 40 q-14 -10 -14 -24 q14 4 20 18 z" fill="#2b3f7a" stroke="#16244a" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M72 40 q14 -10 14 -24 q-14 4 -20 18 z" fill="#2b3f7a" stroke="#16244a" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<ellipse cx="50" cy="60" rx="29" ry="27" fill="#5fd0e8" stroke="#1f6f92" stroke-width="2.6"/>' +
+      '<ellipse cx="50" cy="65" rx="17" ry="15" fill="#2b3f7a"/>' +
+      '<circle cx="50" cy="65" r="9" fill="#b8f4ff" stroke="#7fd0ec" stroke-width="2"/>' +
+      '<path d="M40 26 l6 -12 l6 12 z" fill="#b8f4ff" stroke="#1f6f92" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<path d="M48 26 l8 -10 l4 12 z" fill="#5fd0e8" stroke="#1f6f92" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<ellipse cx="39" cy="50" rx="5.4" ry="6.4" fill="#ffe066" stroke="#1f6f92" stroke-width="1.4"/>' +
+      '<ellipse cx="61" cy="50" rx="5.4" ry="6.4" fill="#ffe066" stroke="#1f6f92" stroke-width="1.4"/>' +
+      '<circle cx="39.6" cy="50" r="2.8" fill="#2a2634"/>' +
+      '<circle cx="60.4" cy="50" r="2.8" fill="#2a2634"/>' +
+      '<path d="M42 84 q8 6 16 0" fill="none" stroke="#1f6f92" stroke-width="2.2" stroke-linecap="round"/>'
+    ),
+    koraidon: svgWrap(
+      '<path d="M32 42 q-16 -6 -18 -20 q16 0 24 14 z" fill="#f7f0e0" stroke="#c9b48a" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M68 42 q16 -6 18 -20 q-16 0 -24 14 z" fill="#f7f0e0" stroke="#c9b48a" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M50 14 q-6 10 -2 16 q4 -6 8 0 q4 -6 -6 -16 z" fill="#f7f0e0" stroke="#c9b48a" stroke-width="2" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="60" r="28" fill="#d94a4a" stroke="#a82f2f" stroke-width="2.6"/>' +
+      '<path d="M50 32 q10 8 10 20 q-10 6 -20 0 q0 -12 10 -20 z" fill="#f7c0c0"/>' +
+      '<ellipse cx="38" cy="54" rx="5.4" ry="6.4" fill="#ffe066" stroke="#a82f2f" stroke-width="1.4"/>' +
+      '<ellipse cx="62" cy="54" rx="5.4" ry="6.4" fill="#ffe066" stroke="#a82f2f" stroke-width="1.4"/>' +
+      '<circle cx="38.6" cy="54" r="2.8" fill="#2a2634"/>' +
+      '<circle cx="61.4" cy="54" r="2.8" fill="#2a2634"/>' +
+      '<path d="M42 70 q8 6 16 0" fill="none" stroke="#a82f2f" stroke-width="2.2" stroke-linecap="round"/>'
+    ),
+    clefairy: svgWrap(
+      '<path d="M28 44 q-12 -18 -6 -26 q14 4 16 22 z" fill="#ffc9dd" stroke="#e07ea4" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M30 22 q2 -6 6 -6 q0 6 -4 8 z" fill="#e07ea4"/>' +
+      '<path d="M72 44 q12 -18 6 -26 q-14 4 -16 22 z" fill="#ffc9dd" stroke="#e07ea4" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M70 22 q-2 -6 -6 -6 q0 6 4 8 z" fill="#e07ea4"/>' +
+      '<ellipse cx="24" cy="60" rx="9" ry="13" transform="rotate(-20 24 60)" fill="#fff" stroke="#d8b8c8" stroke-width="1.6"/>' +
+      '<ellipse cx="76" cy="60" rx="9" ry="13" transform="rotate(20 76 60)" fill="#fff" stroke="#d8b8c8" stroke-width="1.6"/>' +
+      '<circle cx="50" cy="60" r="27" fill="#ffc9dd" stroke="#e07ea4" stroke-width="2.6"/>' +
+      '<path d="M50 32 q6 6 0 12 q-6 -6 0 -12 z" fill="#f7a3c8"/>' +
+      '<ellipse cx="39" cy="57" rx="4.4" ry="5.4" fill="#3b3226"/>' +
+      '<ellipse cx="61" cy="57" rx="4.4" ry="5.4" fill="#3b3226"/>' +
+      '<circle cx="40.4" cy="54.8" r="1.6" fill="#fff"/>' +
+      '<circle cx="62.4" cy="54.8" r="1.6" fill="#fff"/>' +
+      '<path d="M45 68 q5 4 10 0" fill="none" stroke="#c5567f" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<circle cx="28" cy="70" r="4.6" fill="#ff8fb7" opacity=".7"/>' +
+      '<circle cx="72" cy="70" r="4.6" fill="#ff8fb7" opacity=".7"/>'
+    ),
+    machamp: svgWrap(
+      '<path d="M32 52 q-14 -8 -18 -18" fill="none" stroke="#9aa8bc" stroke-width="10" stroke-linecap="round"/>' +
+      '<path d="M30 70 q-12 6 -16 16" fill="none" stroke="#9aa8bc" stroke-width="10" stroke-linecap="round"/>' +
+      '<circle cx="13" cy="32" r="7" fill="#a8b6c8" stroke="#6f7c8c" stroke-width="2"/>' +
+      '<circle cx="13" cy="88" r="7" fill="#a8b6c8" stroke="#6f7c8c" stroke-width="2"/>' +
+      '<path d="M68 52 q14 -8 18 -18" fill="none" stroke="#9aa8bc" stroke-width="10" stroke-linecap="round"/>' +
+      '<path d="M70 70 q12 6 16 16" fill="none" stroke="#9aa8bc" stroke-width="10" stroke-linecap="round"/>' +
+      '<circle cx="87" cy="32" r="7" fill="#a8b6c8" stroke="#6f7c8c" stroke-width="2"/>' +
+      '<circle cx="87" cy="88" r="7" fill="#a8b6c8" stroke="#6f7c8c" stroke-width="2"/>' +
+      '<ellipse cx="50" cy="60" rx="26" ry="27" fill="#a8b6c8" stroke="#6f7c8c" stroke-width="2.6"/>' +
+      '<path d="M38 26 q6 -6 12 0 q6 -6 12 0" fill="none" stroke="#6f7c8c" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<rect x="30" y="76" width="40" height="9" rx="3" fill="#ffd23f" stroke="#d9a500" stroke-width="1.8"/>' +
+      '<circle cx="50" cy="80.5" r="3.6" fill="#fff" stroke="#d9a500" stroke-width="1.4"/>' +
+      '<ellipse cx="40" cy="54" rx="4.2" ry="5.2" fill="#2a2f38"/>' +
+      '<ellipse cx="60" cy="54" rx="4.2" ry="5.2" fill="#2a2f38"/>' +
+      '<circle cx="41.2" cy="51.8" r="1.5" fill="#fff"/>' +
+      '<circle cx="61.2" cy="51.8" r="1.5" fill="#fff"/>' +
+      '<path d="M39 44 l8 4 M61 44 l-8 4" stroke="#3f4550" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M40 66 q10 8 20 0" fill="none" stroke="#3f4550" stroke-width="2.4" stroke-linecap="round"/>'
+    ),
+    rattata: svgWrap(
+      '<path d="M74 68 q18 2 16 16 q-2 10 -12 8 q6 -6 -2 -8 q-8 -2 -8 -16 z" fill="#a07ab8" stroke="#6f4f8a" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M36 40 q-10 -12 -4 -20 q10 2 12 16 z" fill="#a07ab8" stroke="#6f4f8a" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M64 40 q10 -12 4 -20 q-10 2 -12 16 z" fill="#a07ab8" stroke="#6f4f8a" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<ellipse cx="50" cy="60" rx="26" ry="24" fill="#a07ab8" stroke="#6f4f8a" stroke-width="2.6"/>' +
+      '<ellipse cx="50" cy="70" rx="12" ry="10" fill="#f0e0c8"/>' +
+      '<ellipse cx="40" cy="54" rx="4" ry="4.6" fill="#2f2a3a"/>' +
+      '<ellipse cx="60" cy="54" rx="4" ry="4.6" fill="#2f2a3a"/>' +
+      '<circle cx="41.2" cy="52.4" r="1.4" fill="#fff"/>' +
+      '<circle cx="61.2" cy="52.4" r="1.4" fill="#fff"/>' +
+      '<path d="M46 66 l3 5 h-6 z" fill="#a86a7a"/>' +
+      '<path d="M44 70 h4 v6 h-4 z M52 70 h4 v6 h-4 z" fill="#fff" stroke="#c9b89a" stroke-width="1.2"/>' +
+      '<path d="M24 62 h-10 M25 68 h-10 M76 62 h10 M75 68 h10" stroke="#6f4f8a" stroke-width="1.5" stroke-linecap="round"/>'
+    ),
+    magnemite: svgWrap(
+      '<path d="M28 36 q-10 4 -10 24 q0 22 12 22" fill="none" stroke="#d94a4a" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M72 36 q10 4 10 24 q0 22 -12 22" fill="none" stroke="#d94a4a" stroke-width="9" stroke-linecap="round"/>' +
+      '<circle cx="50" cy="56" r="28" fill="#c3ccd8" stroke="#6f7c8c" stroke-width="2.6"/>' +
+      '<ellipse cx="38" cy="40" rx="10" ry="7" fill="#e4eaf2" opacity=".8"/>' +
+      '<circle cx="50" cy="56" r="13" fill="#fff" stroke="#6f7c8c" stroke-width="2"/>' +
+      '<circle cx="50" cy="57" r="6.4" fill="#2a2f38"/>' +
+      '<circle cx="52" cy="54" r="2" fill="#fff"/>' +
+      '<circle cx="50" cy="22" r="5.4" fill="#b8c2d0" stroke="#6f7c8c" stroke-width="1.8"/>' +
+      '<path d="M46 22 h8" stroke="#6f7c8c" stroke-width="1.6"/>' +
+      '<path d="M24 42 l6 -4 M76 42 l-6 -4" stroke="#6f7c8c" stroke-width="2"/>'
+    ),
+    aerodactyl: svgWrap(
+      '<path d="M36 46 q-16 -12 -32 -14 q2 18 8 30 q12 -2 24 -10 z" fill="#a8a0c0" stroke="#6f6790" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M64 46 q16 -12 32 -14 q-2 18 -8 30 q-12 -2 -24 -10 z" fill="#a8a0c0" stroke="#6f6790" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M50 26 q-3 -12 4 -16 q4 8 -2 16 z" fill="#c9c2dc" stroke="#6f6790" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<circle cx="50" cy="48" r="22" fill="#b8b0d0" stroke="#6f6790" stroke-width="2.6"/>' +
+      '<path d="M32 54 q18 -4 36 0 q-6 16 -18 16 q-12 0 -18 -16 z" fill="#7d5a7a" stroke="#4f3a4f" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M38 55 l3 8 l3 -8 z" fill="#fff"/>' +
+      '<path d="M56 55 l3 8 l3 -8 z" fill="#fff"/>' +
+      '<ellipse cx="42" cy="42" rx="4.4" ry="4.8" fill="#2a2634"/>' +
+      '<ellipse cx="60" cy="42" rx="4.4" ry="4.8" fill="#2a2634"/>' +
+      '<circle cx="43.2" cy="40.6" r="1.5" fill="#fff"/>' +
+      '<circle cx="61.2" cy="40.6" r="1.5" fill="#fff"/>' +
+      '<path d="M24 68 q-8 6 -6 14 q8 -2 10 -8 z" fill="#a8a0c0" stroke="#6f6790" stroke-width="2"/>' +
+      '<path d="M76 68 q8 6 6 14 q-8 -2 -10 -8 z" fill="#a8a0c0" stroke="#6f6790" stroke-width="2"/>'
+    ),
+    geodude: svgWrap(
+      '<path d="M18 62 q-10 0 -12 8 q-2 8 6 10 q8 2 12 -6 z" fill="#8f97a2" stroke="#5f6670" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M82 62 q10 0 12 8 q2 8 -6 10 q-8 2 -12 -6 z" fill="#8f97a2" stroke="#5f6670" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M34 34 q10 -14 26 -6 q14 6 12 20 q10 10 2 22 q-8 12 -26 10 q-20 -2 -22 -18 q-2 -14 8 -28 z" fill="#9aa2ae" stroke="#5f6670" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<path d="M40 40 q10 -6 18 2" fill="none" stroke="#7f8792" stroke-width="1.8"/>' +
+      '<path d="M34 78 q8 4 16 0" fill="none" stroke="#7f8792" stroke-width="1.8"/>' +
+      '<ellipse cx="42" cy="56" rx="4.6" ry="5.4" fill="#2a2f38"/>' +
+      '<ellipse cx="60" cy="56" rx="4.6" ry="5.4" fill="#2a2f38"/>' +
+      '<circle cx="43.3" cy="53.8" r="1.5" fill="#fff"/>' +
+      '<circle cx="61.3" cy="53.8" r="1.5" fill="#fff"/>' +
+      '<path d="M37 47 l8 5 M63 47 l-8 5" stroke="#3f4550" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M42 68 q8 7 16 0" fill="none" stroke="#3f4550" stroke-width="2.4" stroke-linecap="round"/>'
+    )
+  });
+
 
   function cardByKey(k) {
     for (var i = 0; i < DEX.length; i++) { if (DEX[i].key === k) return DEX[i]; }
@@ -2582,7 +3108,7 @@ h1,h2,h3,p{margin:0;}
     $('#dexFill').style.width = (DEX.length ? (n / DEX.length * 100) : 0) + '%';
     $('#dexHint').textContent = n >= DEX.length
       ? '도감을 모두 모았어! 정말 대단해 🎉 이제 좋아하는 친구가 또 나올 수 있어.'
-      : '루틴 6개를 다 마치면 하루에 카드 한 장! 아직 ' + (DEX.length - n) + '마리가 기다리고 있어.';
+      : '루틴 ' + state.routines.length + '개를 다 마치면 하루에 카드 한 장! 아직 ' + (DEX.length - n) + '마리가 기다리고 있어.';
     var grid = $('#dexGrid');
     grid.classList.remove('hidden');
     $('#dexDetail').classList.add('hidden');
